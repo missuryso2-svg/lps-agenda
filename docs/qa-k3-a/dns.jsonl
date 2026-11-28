@@ -1,0 +1,14 @@
+{"name":"lpsagenda.com.br","qtype":"NS","rcode":0,"authenticated":true,"answers":["a.auto.dns.br.","b.auto.dns.br."]}
+{"name":"lpsagenda.com.br","qtype":"DS","rcode":0,"authenticated":true,"answers":["33150 13 2 65B834F2FB6211504C6964B173AE1A9939CF4ECDC656F527608926E0F35F9A86"]}
+{"name":"lpsagenda.com.br","qtype":"SOA","rcode":0,"authenticated":true,"answers":["a.auto.dns.br. hostmaster.registro.br. 2026332860 1800 900 604800 900"]}
+{"name":"lpsagenda.com.br","qtype":"A","rcode":0,"authenticated":true,"answers":[]}
+{"name":"lpsagenda.com.br","qtype":"AAAA","rcode":0,"authenticated":true,"answers":[]}
+{"name":"lpsagenda.com.br","qtype":"MX","rcode":0,"authenticated":true,"answers":["0 ."]}
+{"name":"lpsagenda.com.br","qtype":"TXT","rcode":0,"authenticated":true,"answers":["v=spf1 -all"]}
+{"name":"lpsagenda.com.br","qtype":"CAA","rcode":0,"authenticated":true,"answers":[]}
+{"name":"www.lpsagenda.com.br","qtype":"A","rcode":3,"authenticated":true,"answers":[]}
+{"name":"www.lpsagenda.com.br","qtype":"CNAME","rcode":3,"authenticated":true,"answers":[]}
+{"name":"_dmarc.lpsagenda.com.br","qtype":"TXT","rcode":0,"authenticated":true,"answers":["v=DMARC1; p=reject;"]}
+{"name":"resend._domainkey.mail.lpsagenda.com.br","qtype":"TXT","rcode":3,"authenticated":true,"answers":[]}
+{"name":"rsend.mail.lpsagenda.com.br","qtype":"CNAME","rcode":3,"authenticated":true,"answers":[]}
+{"name":"send.mail.lpsagenda.com.br","qtype":"CNAME","rcode":3,"authenticated":true,"answers":[]}

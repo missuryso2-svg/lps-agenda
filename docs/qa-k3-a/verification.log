@@ -1,0 +1,12 @@
+2026-11-28 K3-A sanitized verification
+PASS Vitest: 43/43 files; 838/838 tests
+PASS Typecheck: npm run typecheck, exit 0
+PASS Lint: npm run lint, exit 0
+PASS Local restore: independent source and destination, 37 migrations each (see restore.log)
+PASS Staging inventory read-only: 37 migrations; manual and automatic trial gates false
+PASS Staging anonymous smoke: HTTP 302 to Cloudflare Access login
+PASS Production inventory read-only: PostgreSQL 17.11, 29 migrations
+PASS DNS: current Registro.br NS and DS validated; proposed Resend records absent (see dns.jsonl)
+PASS Cloudflare dashboard: Free pending zone, both assigned nameservers, legacy records copied
+PASS Vercel domains read-only: apex, www (308 to apex) and default alias linked; current DNS for apex and www not routed
+PENDING Resend domain verification, hosted SMTP, full hosted trial, progressive load and production migration rollout

@@ -1,0 +1,27 @@
+{
+  "domain": "mail.lpsagenda.com.br",
+  "sender": "contato@mail.lpsagenda.com.br",
+  "observed_source": "Resend dashboard, DKIM and Enable Sending",
+  "receiving_enabled": false,
+  "published": false,
+  "records": [
+    {
+      "type": "TXT",
+      "name": "resend._domainkey.mail.lpsagenda.com.br",
+      "content": "p=MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCtrX4zAb0hkGGQAqencb2CbCfG7AZ/FYWwy3LpzK5zSqNO6Oo9kiXRvkAfUXFpEvxG1IlWAQH/t1L/w+7bBaQMjyVMDc7pL9pUOtObqxe4PUxNAn3ib8PGRaPWUrh7fFxGcz7VO2N6Idu9fkuH6mzFRuNZTgfnjAZBJGF9hLD7NQIDAQAB",
+      "ttl": "Auto"
+    },
+    {
+      "type": "CNAME",
+      "name": "rsend.mail.lpsagenda.com.br",
+      "content": "rsend-sae1.forge.rmta.net",
+      "ttl": "Auto"
+    },
+    {
+      "type": "CNAME",
+      "name": "send.mail.lpsagenda.com.br",
+      "content": "send.forge.rmta.net",
+      "ttl": "Auto"
+    }
+  ]
+}

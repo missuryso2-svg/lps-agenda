@@ -1,0 +1,6 @@
+PASS Mailpit rendered both official links, confirmed signup, recovered password, rejected reuse and expired recovery
+PASS exported PostgreSQL data and Auth identities, plus two separately hashed Storage objects
+PASS restored barbershop-logos 3662 bytes sha256=aabc757e869c75e4a41a3c1a2b46fff93e8e9f00d46bb88f21ab547a350a37ca
+PASS restored barber-photos 3662 bytes sha256=aabc757e869c75e4a41a3c1a2b46fff93e8e9f00d46bb88f21ab547a350a37ca
+PASS independent loopback destination, 37 migrations, schema/RLS/RPC equivalence, real Auth re-login, historical appointment and media privacy
+{"backup_ms":277,"restore_ms":214,"synthetic_dump_sha256":"6e951d92519d02966a8bc5c4cecd97e1e8e1eb147417fd278529d7b87412756a"}

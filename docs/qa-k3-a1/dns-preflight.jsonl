@@ -1,0 +1,27 @@
+{"name":"lpsagenda.com.br","type":"NS","status":0,"ad":true,"answers":[[2790,"b.auto.dns.br."],[2790,"a.auto.dns.br."]]}
+{"name":"lpsagenda.com.br","type":"DS","status":0,"ad":true,"answers":[[2790,"33150 13 2 65B834F2FB6211504C6964B173AE1A9939CF4ECDC656F527608926E0F35F9A86"]]}
+{"name":"lpsagenda.com.br","type":"DNSKEY","status":0,"ad":true,"answers":[[3600,"257 3 13 Ul9af66o+bKqH52tyby7qOWrEwUXPhJ8F9rf90S9aCJr0O+ns8sazNzyS6o2jW5rLF8WWkYZ2+AgNZM+bf0WHA=="]]}
+{"name":"lpsagenda.com.br","type":"SOA","status":0,"ad":true,"answers":[[3600,"a.auto.dns.br. hostmaster.registro.br. 2026332870 1800 900 604800 900"]]}
+{"name":"lpsagenda.com.br","type":"MX","status":0,"ad":true,"answers":[[900,"0 ."]]}
+{"name":"lpsagenda.com.br","type":"TXT","status":0,"ad":true,"answers":[[900,"v=spf1 -all"]]}
+{"name":"lpsagenda.com.br","type":"A","status":0,"ad":true,"answers":[]}
+{"name":"lpsagenda.com.br","type":"AAAA","status":0,"ad":true,"answers":[]}
+{"name":"lpsagenda.com.br","type":"CAA","status":0,"ad":true,"answers":[]}
+{"name":"_dmarc.lpsagenda.com.br","type":"TXT","status":0,"ad":true,"answers":[[900,"v=DMARC1; p=reject;"]]}
+{"name":"www.lpsagenda.com.br","type":"CNAME","status":3,"ad":true,"answers":[]}
+{"name":"www.lpsagenda.com.br","type":"A","status":3,"ad":true,"answers":[]}
+{"name":"mail.lpsagenda.com.br","type":"NS","status":3,"ad":true,"answers":[]}
+{"name":"mail.lpsagenda.com.br","type":"MX","status":3,"ad":true,"answers":[]}
+{"name":"mail.lpsagenda.com.br","type":"TXT","status":3,"ad":true,"answers":[]}
+{"name":"resend._domainkey.mail.lpsagenda.com.br","type":"TXT","status":3,"ad":true,"answers":[]}
+{"name":"resend._domainkey.mail.lpsagenda.com.br","type":"CNAME","status":3,"ad":true,"answers":[]}
+{"name":"rsend.mail.lpsagenda.com.br","type":"CNAME","status":3,"ad":true,"answers":[]}
+{"name":"rsend.mail.lpsagenda.com.br","type":"TXT","status":3,"ad":true,"answers":[]}
+{"name":"rsend.mail.lpsagenda.com.br","type":"MX","status":3,"ad":true,"answers":[]}
+{"name":"rsend.mail.lpsagenda.com.br","type":"A","status":3,"ad":true,"answers":[]}
+{"name":"rsend.mail.lpsagenda.com.br","type":"AAAA","status":3,"ad":true,"answers":[]}
+{"name":"send.mail.lpsagenda.com.br","type":"CNAME","status":3,"ad":true,"answers":[]}
+{"name":"send.mail.lpsagenda.com.br","type":"TXT","status":3,"ad":true,"answers":[]}
+{"name":"send.mail.lpsagenda.com.br","type":"MX","status":3,"ad":true,"answers":[]}
+{"name":"send.mail.lpsagenda.com.br","type":"A","status":3,"ad":true,"answers":[]}
+{"name":"send.mail.lpsagenda.com.br","type":"AAAA","status":3,"ad":true,"answers":[]}

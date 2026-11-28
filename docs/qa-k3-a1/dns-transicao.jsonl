@@ -1,0 +1,6 @@
+{"name":"lpsagenda.com.br","type":"NS","rcode":0,"ad":true,"answers":["a.auto.dns.br.","b.auto.dns.br."]}
+{"name":"lpsagenda.com.br","type":"DS","rcode":0,"ad":true,"answers":["33150 13 2 65B834F2FB6211504C6964B173AE1A9939CF4ECDC656F527608926E0F35F9A86"]}
+{"name":"lpsagenda.com.br","type":"SOA","rcode":0,"ad":true,"answers":["a.auto.dns.br. hostmaster.registro.br. 2026332870 1800 900 604800 900"]}
+{"name":"lpsagenda.com.br","type":"MX","rcode":0,"ad":true,"answers":["0 ."]}
+{"name":"lpsagenda.com.br","type":"TXT","rcode":0,"ad":true,"answers":["v=spf1 -all"]}
+{"name":"_dmarc.lpsagenda.com.br","type":"TXT","rcode":0,"ad":true,"answers":["v=DMARC1; p=reject;"]}

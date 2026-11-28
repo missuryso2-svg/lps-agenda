@@ -1,0 +1,20 @@
+{"provider":"dns.google","name":"lpsagenda.com.br","type":"NS","status":0,"ad":false,"data":[[3342,"a.auto.dns.br."],[3342,"b.auto.dns.br."]]}
+{"provider":"cloudflare-dns.com","name":"lpsagenda.com.br","type":"NS","status":0,"ad":false,"data":[[3600,"a.auto.dns.br."],[3600,"b.auto.dns.br."]]}
+{"provider":"dns.google","name":"lpsagenda.com.br","type":"DS","status":0,"ad":false,"data":[]}
+{"provider":"cloudflare-dns.com","name":"lpsagenda.com.br","type":"DS","status":0,"ad":false,"data":[]}
+{"provider":"dns.google","name":"lpsagenda.com.br","type":"DNSKEY","status":0,"ad":false,"data":[[3600,"257 3 13 Ul9af66o+bKqH52tyby7qOWrEwUXPhJ8F9rf90S9aCJr0O+ns8sazNzyS6o2jW5rLF8WWkYZ2+AgNZM+bf0WHA=="]]}
+{"provider":"cloudflare-dns.com","name":"lpsagenda.com.br","type":"DNSKEY","status":0,"ad":false,"data":[[320,"257 3 13 Ul9af66o+bKqH52tyby7qOWrEwUXPhJ8F9rf90S9aCJr0O+ns8sazNzyS6o2jW5rLF8WWkYZ2+AgNZM+bf0WHA=="]]}
+{"provider":"dns.google","name":"lpsagenda.com.br","type":"SOA","status":0,"ad":true,"data":[[3600,"a.auto.dns.br. hostmaster.registro.br. 2026332880 1800 900 604800 900"]]}
+{"provider":"cloudflare-dns.com","name":"lpsagenda.com.br","type":"SOA","status":0,"ad":false,"data":[[3600,"a.auto.dns.br. hostmaster.registro.br. 2026332880 1800 900 604800 900"]]}
+{"provider":"dns.google","name":"lpsagenda.com.br","type":"MX","status":0,"ad":false,"data":[[900,"0 ."]]}
+{"provider":"cloudflare-dns.com","name":"lpsagenda.com.br","type":"MX","status":0,"ad":false,"data":[[900,"0 ."]]}
+{"provider":"dns.google","name":"lpsagenda.com.br","type":"TXT","status":0,"ad":false,"data":[[642,"v=spf1 -all"]]}
+{"provider":"cloudflare-dns.com","name":"lpsagenda.com.br","type":"TXT","status":0,"ad":false,"data":[[900,"\"v=spf1 -all\""]]}
+{"provider":"dns.google","name":"_dmarc.lpsagenda.com.br","type":"TXT","status":0,"ad":true,"data":[[900,"v=DMARC1; p=reject;"]]}
+{"provider":"cloudflare-dns.com","name":"_dmarc.lpsagenda.com.br","type":"TXT","status":0,"ad":false,"data":[[900,"\"v=DMARC1; p=reject;\""]]}
+{"provider":"dns.google","name":"resend._domainkey.mail.lpsagenda.com.br","type":"TXT","status":3,"ad":false,"data":[]}
+{"provider":"cloudflare-dns.com","name":"resend._domainkey.mail.lpsagenda.com.br","type":"TXT","status":3,"ad":false,"data":[]}
+{"provider":"dns.google","name":"rsend.mail.lpsagenda.com.br","type":"CNAME","status":3,"ad":false,"data":[]}
+{"provider":"cloudflare-dns.com","name":"rsend.mail.lpsagenda.com.br","type":"CNAME","status":3,"ad":false,"data":[]}
+{"provider":"dns.google","name":"send.mail.lpsagenda.com.br","type":"CNAME","status":3,"ad":false,"data":[]}
+{"provider":"cloudflare-dns.com","name":"send.mail.lpsagenda.com.br","type":"CNAME","status":3,"ad":false,"data":[]}

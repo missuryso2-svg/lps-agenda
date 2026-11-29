@@ -1,3 +1,4 @@
+import { support } from "@/lib/support";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -214,7 +215,10 @@ export function LandingPage({ trialAvailable }: { trialAvailable: boolean }) {
             <h2 id="contato-heading" className="j2-section-title">Pronto para organizar sua barbearia?</h2>
             <p>Converse sobre a equipe, os valores e as condições para começar.</p>
           </div>
-          <CommercialContact />
+          <div className="grid justify-items-start gap-3">
+            <CommercialContact />
+            <Link className="text-sm underline underline-offset-4" href={support.path}>Suporte e privacidade</Link>
+          </div>
         </div>
       </section>
     </>

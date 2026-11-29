@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { SupportLinks } from "./support-links";
 
 import { SiteFooter } from "@/components/marketing/site-footer";
 import { SiteHeader } from "@/components/marketing/site-header";
@@ -16,12 +16,16 @@ export function LegalPage({
   intro,
   updatedAt,
   sections,
+  privacyContact = false,
+  draft = true,
 }: {
   eyebrow: string;
   title: string;
   intro: string;
   updatedAt: string;
   sections: LegalSection[];
+  privacyContact?: boolean;
+  draft?: boolean;
 }) {
   return (
     <>
@@ -61,13 +65,12 @@ export function LegalPage({
                 </a>
               ))}
             </nav>
-            <div className="mt-6 rounded-xl border border-gold/20 bg-gold-soft/25 p-3">
-              <p className="text-[11px] font-medium">Documento de fundação</p>
+            {draft && <div className="mt-6 rounded-xl border border-gold/20 bg-gold-soft/25 p-3">
+              <p className="text-[11px] font-medium">Rascunho para revisão</p>
               <p className="mt-1 text-[11px] leading-relaxed text-muted-foreground">
-                Este texto descreve a versão atual do produto e será revisado
-                antes da operação comercial.
+                Versão preliminar para avaliação. A publicação comercial depende de revisão e aprovação.
               </p>
-            </div>
+            </div>}
           </aside>
 
           <article className="min-w-0 space-y-10">
@@ -103,25 +106,8 @@ export function LegalPage({
             ))}
 
             <div className="rounded-2xl border border-border/80 bg-card p-5">
-              <p className="text-sm font-medium">Precisa falar com a LPS?</p>
-              <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
-                Os canais oficiais de atendimento serão publicados junto com a
-                operação comercial. Para conhecer o produto, volte à{" "}
-                <Link
-                  href="/"
-                  className="font-medium text-foreground underline decoration-gold/50 underline-offset-4 hover:text-gold"
-                >
-                  página inicial
-                </Link>{" "}
-                ou abra a{" "}
-                <Link
-                  href="/barbearia/barbearia-aurora"
-                  className="font-medium text-foreground underline decoration-gold/50 underline-offset-4 hover:text-gold"
-                >
-                  demonstração
-                </Link>
-                .
-              </p>
+              <p className="text-sm font-medium">{privacyContact ? "Canal de privacidade" : "Canais de atendimento"}</p>
+              <SupportLinks privacy={privacyContact} />
             </div>
           </article>
         </div>

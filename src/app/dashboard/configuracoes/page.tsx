@@ -11,6 +11,7 @@ import { safeHttpUrl } from "@/features/public-booking/format";
 import { requireOwnerDashboardContext } from "@/lib/auth/dal";
 import { roleLabels } from "@/lib/auth/permissions";
 import { formatDateBR } from "@/lib/format";
+import { support } from "@/lib/support";
 import type { Database } from "@/types/database";
 import "@/components/dashboard/account-j2.css";
 
@@ -98,6 +99,7 @@ export default async function SettingsPage() {
             <h3 id="account-heading">Sua conta</h3>
             <p className="mt-2 break-all text-sm">{user.email ?? "E-mail não informado"}</p>
             <p className="j2-c3-meta">{roleLabels[active.role]}</p>
+            <Link href={support.path} className="mt-3 inline-block text-sm underline underline-offset-4">Contato e suporte</Link>
           </section>
         </aside>
       </div>

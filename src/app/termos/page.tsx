@@ -1,102 +1,74 @@
 import type { Metadata } from "next";
 
-import {
-  LegalPage,
-  type LegalSection,
-} from "@/components/marketing/legal-page";
+import { LegalPage, type LegalSection } from "@/components/marketing/legal-page";
 
 export const metadata: Metadata = {
   title: "Termos de uso",
-  description:
-    "Termos de uso do LPS Agenda, produto da LPS Solutions para gestão de barbearias.",
+  description: "Rascunho dos Termos de Uso do LPS Agenda.",
+  robots: { index: false, follow: false },
 };
 
 const sections: LegalSection[] = [
   {
     id: "sobre",
-    title: "1. Sobre esta versão",
+    title: "1. Sobre o LPS Agenda",
     paragraphs: [
-      "O LPS Agenda é um produto da LPS Solutions para gestão de barbearias, com agenda por profissional, cadastro de clientes e serviços e acompanhamento dos atendimentos.",
-      "As funcionalidades disponíveis dependem do perfil de acesso e da situação da barbearia. A demonstração apresenta uma experiência ilustrativa.",
-    ],
+      "A plataforma reúne agenda, equipe, serviços, clientes e acompanhamento de atendimentos. A identificação jurídica completa da operação será incluída na versão comercial aprovada."
+    ]
   },
   {
-    id: "cadastro",
-    title: "2. Cadastro e conta",
+    id: "conta",
+    title: "2. Conta e uso permitido",
     paragraphs: [
-      "Para utilizar as áreas autenticadas, é necessário criar uma conta com e-mail válido e senha. O cadastro pode exigir confirmação de e-mail, conforme a configuração do projeto Supabase.",
-      "Você é responsável por manter a confidencialidade das credenciais e por informar dados corretos. O acesso a uma barbearia depende de vínculo ativo com ela. A criação da primeira barbearia atribui o papel de proprietário ao usuário autenticado.",
-    ],
-    bullets: [
-      "Não compartilhe sua senha nem o acesso à sua conta.",
-      "O e-mail informado deve permitir a recuperação de senha.",
-      "Contas e vínculos podem ser suspensos em caso de uso indevido.",
-    ],
-  },
-  {
-    id: "uso",
-    title: "3. Uso permitido",
-    paragraphs: [
-      "A plataforma deve ser usada para a gestão legítima de uma barbearia. É proibido tentar acessar dados de outras barbearias, contornar políticas de segurança, automatizar ataques, inserir conteúdo ilícito ou utilizar a demonstração para se passar por um negócio real.",
-      "O isolamento entre barbearias é aplicado por Row Level Security no PostgreSQL. Qualquer tentativa de burlar esse isolamento pode resultar em bloqueio e medidas cabíveis.",
-    ],
+      "Informe dados corretos e mantenha sua senha e seus códigos em sigilo. O acesso aos dados de uma barbearia depende de vínculo e permissões. O proprietário deve administrar os acessos de sua equipe.",
+      "Use o serviço para atividades legítimas. É vedado acessar contas ou dados de terceiros sem autorização, contornar controles de segurança ou inserir conteúdo ilícito."
+    ]
   },
   {
     id: "dados",
-    title: "4. Dados da barbearia e dos clientes",
+    title: "3. Dados e responsabilidade da barbearia",
     paragraphs: [
-      "O proprietário e a equipe da barbearia são responsáveis pela licitude dos dados que inserem na plataforma, incluindo dados de clientes. O LPS Agenda atua como fornecedor de infraestrutura e deve tratar esses dados conforme as instruções do controlador e a legislação aplicável.",
-      "O acesso aos cadastros depende do vínculo do usuário com a barbearia e das permissões do seu perfil.",
-    ],
+      "A barbearia define a finalidade do uso dos dados de seus clientes na agenda e responde pela licitude das informações e instruções que fornece. O LPS Agenda trata esses dados conforme as instruções legítimas da barbearia e a legislação aplicável, observada a Política de Privacidade."
+    ]
   },
   {
-    id: "pagamentos",
-    title: "5. Planos e pagamentos",
+    id: "trial",
+    title: "4. Período gratuito e contratação",
     paragraphs: [
-      "Para novas contratações, a LPS Solutions negocia plano, mensalidade e vencimentos diretamente com a barbearia. O operador financeiro registra o acordo e confirma cada pagamento por Pix após conferir o crédito.",
-      "Quando a oferta estiver disponível, uma barbearia elegível recebe sete dias grátis do plano Premium uma única vez. O trial termina ao final do prazo e não se converte automaticamente em assinatura paga. Criar conta ou iniciar uma conversa comercial também não gera cobrança.",
-      "Após a expiração, a barbearia pode consultar seus dados. Novas reservas online ficam indisponíveis até haver cobertura de um plano ativo. Em contratações manuais, a confirmação do Pix habilita a cobertura conforme os termos acordados.",
-      "Solicitações de cancelamento de um plano pago serão tratadas pelo canal oficial de atendimento e conforme o acordo contratado e os direitos aplicáveis. As assinaturas legadas do Asaas seguem as condições e o histórico do contrato existente.",
-    ],
+      "Quando liberada, a oferta prevê sete dias grátis no plano Premium para a primeira barbearia elegível, uma vez, com até dez profissionais ativos. Não há exigência de cartão, cobrança ou conversão automática.",
+      "A contratação depende de aceitação expressa do cliente. Plano, valor, período e vencimento são informados na proposta. O pagamento por Pix é conferido manualmente antes de a cobertura ser confirmada. Contratos legados seguem suas condições aplicáveis."
+    ]
+  },
+  {
+    id: "cancelamento",
+    title: "5. Cancelamento, reembolso e reativação",
+    paragraphs: [
+      "O cancelamento pode ser solicitado pelo atendimento sem multa de fidelidade. Em regra, o acesso contratado permanece até o vencimento do período pago. A reativação pode ocorrer mediante nova contratação.",
+      "A proposta prevê restituição integral no exercício do direito de arrependimento, quando aplicável, e restituição de cobranças indevidas ou duplicadas, observados os direitos legais. Outros pedidos serão avaliados conforme as condições contratadas e a legislação aplicável."
+    ]
+  },
+  {
+    id: "encerramento",
+    title: "6. Expiração e encerramento definitivo",
+    paragraphs: [
+      "A expiração da cobertura bloqueia novas reservas online. Agendamentos existentes e histórico permanecem acessíveis conforme permissões e prazos de retenção. O encerramento definitivo da conta segue um procedimento separado.",
+      "Antes do encerramento definitivo, o responsável pode solicitar a exportação dos dados a que tem acesso. A entrega depende de verificação de identidade e deve proteger dados de terceiros."
+    ]
+  },
+  {
+    id: "suporte",
+    title: "7. Suporte e alterações",
+    paragraphs: [
+      "Use os canais oficiais abaixo para suporte, propostas comerciais ou pedidos de cancelamento. Horários e prazos operacionais aguardam confirmação final. Alterações relevantes nas condições deverão ser comunicadas como previsto no contrato e na legislação."
+    ]
   },
   {
     id: "demonstracao",
-    title: "6. Demonstração",
+    title: "8. Demonstração",
     paragraphs: [
-      "A página da Barbearia Aurora é uma demonstração estática. Nome, equipe, serviços, preços, endereço, telefone e avaliações são fictícios e servem apenas para ilustrar a experiência pública do produto.",
-      "Nenhum agendamento é criado pela demonstração e nenhum dado pessoal deve ser inserido nela.",
-    ],
-  },
-  {
-    id: "propriedade",
-    title: "7. Propriedade intelectual",
-    paragraphs: [
-      "A marca LPS Agenda, a identidade visual, o código, os textos e os componentes da plataforma pertencem à LPS Solutions ou são utilizados com autorização. O uso da plataforma não transfere propriedade intelectual ao usuário.",
-      "Dados inseridos pela barbearia continuam pertencendo ao respectivo negócio, observadas as obrigações legais e contratuais.",
-    ],
-  },
-  {
-    id: "disponibilidade",
-    title: "8. Disponibilidade e limitações",
-    paragraphs: [
-      "Esta versão é fornecida em caráter de desenvolvimento, sem garantia de disponibilidade contínua, ausência de erros ou adequação a um objetivo específico. O ambiente pode passar por manutenção, migrações e mudanças de escopo.",
-      "A LPS Solutions não se responsabiliza por perdas decorrentes de uso indevido, dados inseridos incorretamente ou indisponibilidade de serviços de terceiros necessários à operação, como o provedor de banco de dados.",
-    ],
-  },
-  {
-    id: "alteracoes",
-    title: "9. Alterações destes termos",
-    paragraphs: [
-      "Estes termos serão revisados antes da operação comercial e sempre que houver mudança relevante de produto, cobrança ou tratamento de dados. A data de atualização será exibida no topo da página.",
-    ],
-  },
-  {
-    id: "contato",
-    title: "10. Contato",
-    paragraphs: [
-      "Consulte a área de contato na página inicial para verificar a disponibilidade do canal comercial.",
-    ],
-  },
+      "A Barbearia Aurora é fictícia. A demonstração não cria agendamentos e não deve ser usada para inserir dados reais."
+    ]
+  }
 ];
 
 export default function TermsPage() {
@@ -104,8 +76,8 @@ export default function TermsPage() {
     <LegalPage
       eyebrow="Legal"
       title="Termos de uso"
-      intro="Regras de uso do LPS Agenda, um produto da LPS Solutions. Leia com atenção antes de criar sua conta ou configurar uma barbearia."
-      updatedAt="20 de novembro de 2026"
+      intro="Condições propostas para o uso do LPS Agenda, plataforma de agenda e gestão para barbearias."
+      updatedAt="29 de novembro de 2026"
       sections={sections}
     />
   );

@@ -11,6 +11,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { premiumTrialCTA } from "@/features/premium-trial/copy";
 import { signUpAction } from "@/features/auth/actions";
+import { useAuthChallenge, type AuthChallenge } from "./auth-turnstile";
 import { applyServerFieldErrors } from "@/lib/form-errors";
 import { signUpSchema, type SignUpInput } from "@/lib/validation/auth";
 import {
@@ -18,21 +19,24 @@ import {
   accountFieldAttributes, newPasswordHelp,
 } from "./account-form";
 
-export function SignUpForm({ disabled = false, trialAvailable = false }: { disabled?: boolean; trialAvailable?: boolean }) {
+export function SignUpForm({ disabled = false, trialAvailable = false, challenge }: { challenge?: AuthChallenge; disabled?: boolean; trialAvailable?: boolean }) {
   const form = useForm<SignUpInput>({
     resolver: zodResolver(signUpSchema),
     defaultValues: { fullName: "", email: "", password: "", confirmPassword: "", acceptTerms: false },
   });
   const { errors } = form.formState;
+  const verification = useAuthChallenge(challenge, disabled);
   const [isPending, startTransition] = useTransition();
   const [serverError, setServerError] = useState<string | null>(null);
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
 
   const onSubmit = (values: SignUpInput) => {
+    const token = verification.takeToken();
+    if (challenge && !token) return;
     setServerError(null);
 
     startTransition(async () => {
-      const result = await signUpAction(values);
+      const result = await signUpAction(values, token);
       if (result?.status === "error") {
         setServerError(result.message ?? "Não foi possível criar a conta.");
         applyServerFieldErrors(form, result.fieldErrors);
@@ -114,11 +118,12 @@ export function SignUpForm({ disabled = false, trialAvailable = false }: { disab
         </div>
       </div>
 
+      {verification.widget}
       <AccountSubmit
         label={trialAvailable ? premiumTrialCTA : "Criar minha conta"}
         pendingLabel="Criando conta..."
         pending={isPending}
-        disabled={disabled}
+        disabled={disabled || verification.blocked}
       />
     </form>
   );

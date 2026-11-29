@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ConfigAlert } from "@/components/config-alert";
 import { AccountError } from "@/features/auth/components/account-form";
 import { AccountHeading } from "@/features/auth/components/account-shell";
+import { authChallenge } from "@/features/auth/turnstile-server";
 import { LoginForm } from "@/features/auth/components/login-form";
 import { isSupabaseConfigured } from "@/lib/env/public";
 
@@ -19,6 +20,7 @@ type LoginPageProps = {
 export default async function LoginPage({ searchParams }: LoginPageProps) {
   const params = await searchParams;
   const configured = isSupabaseConfigured();
+  const challenge = configured ? authChallenge() : undefined;
 
   return (
     <>
@@ -28,7 +30,7 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
       <AccountError message={params.erro} />
       <AccountError message={params.aviso} />
       {!configured && <ConfigAlert />}
-      <LoginForm nextPath={params.proximo} disabled={!configured} />
+      <LoginForm challenge={challenge} nextPath={params.proximo} disabled={!configured} />
       <div className="account-alternatives">
         <p>Ainda não tem conta? <Link className="account-link" href="/cadastro">Criar conta</Link></p>
         <Link className="account-link account-secondary-link" href="/barbearia/barbearia-aurora">

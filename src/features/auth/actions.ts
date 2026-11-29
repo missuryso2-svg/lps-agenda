@@ -21,6 +21,10 @@ import {
 } from "@/lib/validation/auth";
 
 import { authErrorMessage } from "./messages";
+import { turnstileSiteKey } from "./turnstile-config";
+import { validatedCaptchaToken } from "./turnstile-server";
+
+const captchaRequired = "Conclua a verificação de segurança e tente novamente.";
 
 const configMissing =
   "Supabase não configurado neste ambiente. Preencha o .env com as variáveis públicas e reinicie o servidor.";
@@ -28,10 +32,14 @@ const configMissing =
 export async function signInAction(
   values: unknown,
   nextPath?: string,
+  challenge?: unknown,
 ): Promise<ActionState> {
   if (!getSupabasePublicEnv()) {
     return actionError(configMissing);
   }
+
+  const captchaToken = validatedCaptchaToken(challenge);
+  if (turnstileSiteKey() && !captchaToken) return actionError(captchaRequired);
 
   const parsed = loginSchema.safeParse(values);
 
@@ -46,6 +54,7 @@ export async function signInAction(
   const { error } = await supabase.auth.signInWithPassword({
     email: parsed.data.email,
     password: parsed.data.password,
+    ...(captchaToken && { options: { captchaToken } }),
   });
 
   if (error) {
@@ -55,10 +64,13 @@ export async function signInAction(
   redirect(safeNextPath(nextPath));
 }
 
-export async function signUpAction(values: unknown): Promise<ActionState> {
+export async function signUpAction(values: unknown, challenge?: unknown): Promise<ActionState> {
   if (!getSupabasePublicEnv()) {
     return actionError(configMissing);
   }
+
+  const captchaToken = validatedCaptchaToken(challenge);
+  if (turnstileSiteKey() && !captchaToken) return actionError(captchaRequired);
 
   const parsed = signUpSchema.safeParse(values);
 
@@ -74,6 +86,7 @@ export async function signUpAction(values: unknown): Promise<ActionState> {
     email: parsed.data.email,
     password: parsed.data.password,
     options: {
+      ...(captchaToken && { captchaToken }),
       data: {
         full_name: parsed.data.fullName,
       },
@@ -96,10 +109,14 @@ export async function signUpAction(values: unknown): Promise<ActionState> {
 
 export async function forgotPasswordAction(
   values: unknown,
+  challenge?: unknown,
 ): Promise<ActionState> {
   if (!getSupabasePublicEnv()) {
     return actionError(configMissing);
   }
+
+  const captchaToken = validatedCaptchaToken(challenge);
+  if (turnstileSiteKey() && !captchaToken) return actionError(captchaRequired);
 
   const parsed = forgotPasswordSchema.safeParse(values);
 
@@ -114,6 +131,7 @@ export async function forgotPasswordAction(
 
   // Resposta idêntica para e-mails existentes ou não (proteção contra enumeração).
   await supabase.auth.resetPasswordForEmail(parsed.data.email, {
+    ...(captchaToken && { captchaToken }),
     redirectTo: `${getAppUrl()}/auth/callback?next=${encodeURIComponent("/redefinir-senha")}`,
   });
 

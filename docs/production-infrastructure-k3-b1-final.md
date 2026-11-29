@@ -112,3 +112,43 @@ O proprietário confirmou o nome comercial e o site. WhatsApp já configurado, h
 - Sem deploy da aplicação. O trabalho fica em `codex/staging-k2`. Os únicos dados hospedados escritos e removidos foram as fixtures sintéticas de staging. O backup diário e o Auth de produção permaneceram fora da execução. [Evidências](qa-k3-b1-final/)
 
 [Relatório K3-B.1](production-infrastructure-k3-b1.md) · [Checklist pré-lançamento](pre-launch-checklist.md)
+
+## Continuidade após ee22292
+
+### Suporte, política comercial e privacidade
+
+Os rascunhos de Termos e Privacidade, e a página `/contato`, usam os canais oficiais da [configuração central](../src/lib/support.ts). O dashboard e suas configurações apontam para a mesma página. Os templates mantêm o botão original e apontam o rodapé para a página de contato. Os dados de identificação do responsável e o endereço incompleto foram guardados em rascunho local fora do Git. CNPJ, natureza jurídica, endereço completo, autorização para divulgar o endereço, horários, política comercial e retenção ainda exigem aprovação. Detalhes e governança estão na [minuta jurídica](commercial-and-privacy-policy.md).
+
+### Reply-To e SMTP
+
+O formulário e a API de configuração do SMTP nativo do Supabase documentam remetente, nome, host, porta, usuário, senha e frequência. A API hospedada não documenta Reply-To ou smtp_headers por projeto. O GoTrue autogerenciado documenta GOTRUE_SMTP_HEADERS, uma opção do servidor que não está exposta na API hospedada. O caminho compatível é um Send Email Hook assinado que envie via Resend API com `reply_to` no servidor. Em uma futura revisão, configurar o Reply-To para a caixa oficial, preservar o From verificado, templates, restrição de destinatário e validação de assinatura. Verificar o cabeçalho recebido antes da ativação hospedada. Enquanto o SMTP nativo for usado, o link de contato no rodapé oferece um caminho explícito de resposta. O hook hospedado existente foi preservado, o recebimento no Resend continua desativado e a prova SMTP anterior não foi repetida. Cabeçalhos SMTP da confirmação continuam pendentes.
+
+[SMTP Supabase](https://supabase.com/docs/guides/auth/auth-smtp) · [API de configuração](https://supabase.com/docs/reference/api/v1-update-auth-service-config) · [Send Email Hook](https://supabase.com/docs/guides/auth/auth-hooks/send-email-hook) · [Resend Send Email](https://resend.com/docs/api-reference/emails/send-email)
+
+### Turnstile na aplicação
+
+A variável opcional `LPS_AUTH_TURNSTILE_SITE_KEY` habilita o widget em cadastro, login e recuperação. A sitekey é pública, e o secret fica exclusivamente na configuração do Supabase Auth. A CSP só permite o iframe Turnstile nessas rotas. O script usa o nonce do documento. Entrar na área Auth a partir de uma página pública pela navegação cliente gera um novo documento com a política adequada. O botão aguarda o token, a tentativa descarta o token anterior e as Server Actions exigem formato válido antes de chamar o Supabase com `captchaToken`. Recuperação preserva mensagem neutra após a tentativa. Se o widget ficar indisponível, o formulário não despacha sem token. A validação efetiva permanece no Auth, inclusive para chamadas diretas.
+
+A homologação com chave real exige parear sitekey e secret de um widget próprio no domínio protegido e confirmar o readback de CAPTCHA em staging antes da ativação simultânea. Testar desafio real, consumo e reutilização, Siteverify indisponível sem emissão de sessão ou e-mail, cadastros fechados fora da janela, rate limiting agregado e resposta neutra. O hook restritivo e as credenciais hospedadas permanecem fora da execução.
+
+### Fallback de baixo custo
+
+Na Vercel, a leitura voltou a confirmar Vercel Authentication com escopo `all` no projeto legado. O endpoint de custos retornou `costs_not_found`. Com o resultado anterior `plan_not_supported`, o cenário é compatível com Hobby, sem confirmação do nome do plano ou de custo marginal pela API. A tabela oficial restringe Hobby ao uso não comercial. O Computer Use encerrou a consulta visual de billing ao perder a identificação confiável da URL. A implantação existente é anterior à candidata. A proteção efetiva de uma prévia nova, seu isolamento em `kffhoimijhsddodqxezs` e as 37 migrations permanecem sem prova. Sem essas condições o deploy está bloqueado.
+
+Como alternativa a homologar, manter uma versão anterior do **mesmo Worker** cuja revisão, bindings e contrato com o schema sejam registrados. Em staging protegido, conferir a versão ativa e a anterior, verificar migrações, RPCs, RLS e Auth, e ensaiar restauração da versão de aplicação contra o schema atual. Executar smoke de sessão, Storage, agenda e financeiro, além de dupla checagem de Access, CSP, limites e gates. Aprovar o identificador de rollback e os critérios de acionamento antes de qualquer tráfego comercial. Rollback de versão só troca código e configuração de versão. Banco, dados e efeitos externos exigem o próprio plano de recuperação. Se a versão anterior exigir schema incompatível, manter bloqueios e usar a recuperação autorizada. Nenhum rollback remoto foi acionado.
+
+[Preços e termos Vercel](https://vercel.com/pricing) · [Rollbacks de Workers](https://developers.cloudflare.com/workers/versions-and-deployments/rollbacks/)
+
+### Decisão de janela e custos
+
+O custo-base segue US$ 5 por mês antes de impostos para Workers Paid. Permanecem Supabase Free nos dois projetos, Resend Free, Images Free, Access Free, DNS Free e GitHub Free. A contenção de excedentes continua. A sessão de 01/12 permanece marcada para 19h–19h45 BRT. A janela de 02/12, 22h à meia-noite BRT, deve ser reagendada se o backup real restaurado, os dois gestores com AAL2, o fallback homologado ou a aprovação explícita faltarem. **K3-B.2 e lançamento comercial continuam em NO-GO.**
+
+### Evidências desta continuidade
+
+- Chrome em loopback renderizou o widget real do provedor com a sitekey pública de teste em login, cadastro e recuperação. Confirmou iframe, nonce, CSP estrita, botão habilitado após identificação do token de teste, navegação pela página de contato e bloqueio diante de falha de carregamento do script. Os links de suporte foram verificados sem enviar mensagem.
+- Typecheck, lint, build Next.js e bundle OpenNext em Linux com Node 24.22.3 passaram. A tentativa OpenNext no Windows encontrou EPERM ao criar um link simbólico do Sharp. O bundle Linux foi gerado em contêiner local sem deploy.
+- Vitest 863 em 46 arquivos, incluindo a suíte anterior de 856 e sete regressões de contato, Server Actions e CSP. Os testes verificaram o encaminhamento de captchaToken, recusa de token ausente ou malformado e a resposta neutra do app durante falha do provedor simulada. A revisão automática do executor bloqueou o comando do ensaio de falha de conexão entre GoTrue e Siteverify. A indisponibilidade desse validador não foi reproduzida. A prova de token real de uso único e os limites agregados permanecem na homologação protegida.
+- A auditoria Gitleaks do histórico base analisou 75 commits e sinalizou oito literais em testes e o nome da suíte operations-f3 em um log de QA. A revisão classificou os nove alertas como falsos positivos. A busca do nome completo e da rua informada no histórico base retornou zero. O escopo da mudança para push contém somente os canais autorizados, e não a folha de identificação privada.
+- Na sessão de 01/12, registrar separadamente titular e substituto, pedir que cada gestor configure TOTP no próprio dispositivo e conferir AAL2 e os papéis em sessão própria. Ensaiar recuperação administrativa com a outra conta ainda ativa em QA. Na validação audível, registrar leitor, sequência de foco, anúncios de erro e diálogos com perfis sintéticos. Nenhuma validação de gestor ou leitura audível foi registrada como concluída.
+
+[QA de navegador](../tests/integration/k3b1-turnstile-browser.mjs) · [Regressões Auth](../tests/auth-turnstile.test.ts) · [Regressão de links](../tests/support-links.test.ts)

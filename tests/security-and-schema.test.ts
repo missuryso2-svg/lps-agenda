@@ -435,6 +435,8 @@ describe("ambiente e segredos", () => {
       "CSP_ENFORCE=false",
       "BILLING_CRON_SECRET=",
       "LPS_COMMERCIAL_WHATSAPP=",
+      "# Configure apenas em QA isolada ou protegida, com CAPTCHA correspondente no Supabase Auth.",
+      "LPS_AUTH_TURNSTILE_SITE_KEY=",
       "",
       "# Não ativar até a aprovação do domínio, revisão jurídica e integração de CMP certificada.",
       "ADSENSE_ENABLED=false",

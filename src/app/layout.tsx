@@ -52,9 +52,11 @@ export default async function RootLayout({
   children: React.ReactNode;
 }) {
   // Per-request nonce requires dynamic HTML; never cache/reuse it across users.
-  const nonce = (await headers()).get("x-nonce") ?? undefined;
+  const requestHeaders = await headers();
+  const nonce = requestHeaders.get("x-nonce") ?? undefined;
+  const challengeEnabled = requestHeaders.get("x-lps-auth-turnstile") === "on";
   return (
-    <html lang="pt-BR" suppressHydrationWarning>
+    <html lang="pt-BR" data-lps-auth-turnstile={challengeEnabled ? "on" : undefined} suppressHydrationWarning>
       <body className="min-h-svh antialiased">
         <Providers nonce={nonce}>{children}</Providers>
       </body>

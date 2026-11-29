@@ -1,4 +1,5 @@
 import { parsePhoneNumberFromString } from "libphonenumber-js/max";
+import { support } from "@/lib/support";
 
 export const commercialPlans = [
   {
@@ -33,6 +34,10 @@ const messages: Record<Inquiry, string> = {
   geral:
     "Olá! Gostaria de conhecer o LPS Agenda e entender como ele pode ajudar na gestão da minha barbearia.",
 };
+
+export function commercialContactUrl(inquiry: Inquiry) {
+  return commercialWhatsApp(process.env.LPS_COMMERCIAL_WHATSAPP?.trim() || support.whatsappNumber, inquiry);
+}
 
 export function commercialWhatsApp(
   number: string | undefined,

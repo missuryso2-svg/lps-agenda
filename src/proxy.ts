@@ -2,10 +2,14 @@ import type { NextRequest } from "next/server";
 
 import { updateSession } from "@/lib/supabase/proxy";
 import { contentSecurityPolicy } from "@/lib/security/csp";
+import { authTurnstilePath, turnstileSiteKey } from "@/features/auth/turnstile-config";
 
 export async function proxy(request: NextRequest) {
   const nonce = Buffer.from(crypto.randomUUID()).toString("base64");
-  const policy = contentSecurityPolicy(nonce, process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.NODE_ENV === "development");
+  const challengeEnabled = Boolean(turnstileSiteKey() && authTurnstilePath(request.nextUrl.pathname));
+  const policy = contentSecurityPolicy(nonce, process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.NODE_ENV === "development",
+    challengeEnabled);
+  request.headers.set("x-lps-auth-turnstile", challengeEnabled ? "on" : "off");
   // Forwarded to the renderer, also when Auth refresh recreates the response.
   request.headers.set("x-nonce", nonce);
   request.headers.set("Content-Security-Policy", policy);

@@ -11,7 +11,7 @@ import { getBillingPageData, getLegacyInvoices, getOwnerManualPlan } from "@/fea
 import type { BillingPlan } from "@/features/billing/types";
 import { getPlans } from "@/features/dashboard/queries";
 import { CommercialContact } from "@/features/marketing/commercial-plans";
-import { commercialPlans, commercialWhatsApp } from "@/features/marketing/commercial";
+import { commercialPlans, commercialContactUrl } from "@/features/marketing/commercial";
 import { getOwnerAutomaticTrial } from "@/features/premium-trial/queries";
 import { automaticTrialDisplay } from "@/features/premium-trial/display";
 import { getBarbershopBookingAccess } from "@/features/scheduling/booking-access";
@@ -36,7 +36,7 @@ function PlanCatalog({
   activeCount: number | null;
   current?: string | null;
 }) {
-  const hasCommercialChannel = Boolean(commercialWhatsApp(process.env.LPS_COMMERCIAL_WHATSAPP, "geral"));
+  const hasCommercialChannel = Boolean(commercialContactUrl("geral"));
   return (
     <section className="space-y-3" aria-labelledby="catalog-heading">
       <h3 id="catalog-heading" className="j2-c3-card-title">Compare os planos</h3>

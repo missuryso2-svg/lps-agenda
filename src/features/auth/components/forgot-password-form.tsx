@@ -6,27 +6,31 @@ import { useForm } from "react-hook-form";
 
 import { Input } from "@/components/ui/input";
 import { forgotPasswordAction } from "@/features/auth/actions";
+import { useAuthChallenge, type AuthChallenge } from "./auth-turnstile";
 import { applyServerFieldErrors } from "@/lib/form-errors";
 import { forgotPasswordSchema, type ForgotPasswordInput } from "@/lib/validation/auth";
 import {
   AccountError, AccountField, AccountMailResult, AccountSubmit, accountFieldAttributes,
 } from "./account-form";
 
-export function ForgotPasswordForm({ disabled = false }: { disabled?: boolean }) {
+export function ForgotPasswordForm({ disabled = false, challenge }: { challenge?: AuthChallenge; disabled?: boolean }) {
   const form = useForm<ForgotPasswordInput>({
     resolver: zodResolver(forgotPasswordSchema),
     defaultValues: { email: "" },
   });
   const error = form.formState.errors.email?.message;
+  const verification = useAuthChallenge(challenge, disabled);
   const [isPending, startTransition] = useTransition();
   const [serverError, setServerError] = useState<string | null>(null);
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
 
   const onSubmit = (values: ForgotPasswordInput) => {
+    const token = verification.takeToken();
+    if (challenge && !token) return;
     setServerError(null);
 
     startTransition(async () => {
-      const result = await forgotPasswordAction(values);
+      const result = await forgotPasswordAction(values, token);
       if (result?.status === "error") {
         setServerError(result.message ?? "Não foi possível enviar o e-mail.");
         applyServerFieldErrors(form, result.fieldErrors);
@@ -61,11 +65,12 @@ export function ForgotPasswordForm({ disabled = false }: { disabled?: boolean })
           {...form.register("email")}
         />
       </AccountField>
+      {verification.widget}
       <AccountSubmit
         label="Enviar link de recuperação"
         pendingLabel="Enviando..."
         pending={isPending}
-        disabled={disabled}
+        disabled={disabled || verification.blocked}
       />
     </form>
   );

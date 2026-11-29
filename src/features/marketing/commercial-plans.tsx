@@ -7,7 +7,7 @@ import { ArrowUpRight, CalendarDays, UsersRound } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   commercialPlans,
-  commercialWhatsApp,
+  commercialContactUrl,
   type Inquiry,
 } from "./commercial";
 import "./landing.css";
@@ -21,7 +21,7 @@ export function CommercialContact({
   label?: string;
   highlighted?: boolean;
 }) {
-  const url = commercialWhatsApp(process.env.LPS_COMMERCIAL_WHATSAPP, inquiry);
+  const url = commercialContactUrl(inquiry);
   if (!url)
     return (
       <p className="text-sm leading-relaxed text-muted-foreground">

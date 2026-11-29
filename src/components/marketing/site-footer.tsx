@@ -1,5 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
+import { support } from "@/lib/support";
 
 import { Logo, SolutionsLogo } from "@/components/brand/logo";
 
@@ -11,7 +12,7 @@ const productLinks = [
 ];
 
 const companyLinks = [
-  { href: "/#contato", label: "Contato comercial" },
+  { href: support.path, label: "Contato e suporte" },
   { href: "/#como-funciona", label: "Como funciona" },
   { href: "/#faq", label: "Perguntas frequentes" },
   { href: "/cadastro", label: "Criar conta" },

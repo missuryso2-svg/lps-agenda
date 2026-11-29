@@ -3,6 +3,7 @@ import Link from "next/link";
 
 import { ConfigAlert } from "@/components/config-alert";
 import { AccountHeading } from "@/features/auth/components/account-shell";
+import { authChallenge } from "@/features/auth/turnstile-server";
 import { SignUpForm } from "@/features/auth/components/signup-form";
 import { trialOffer, trialTerms } from "@/features/marketing/plan-benefits";
 import { premiumTrialDescription, premiumTrialEligibility, premiumTrialOffer, premiumTrialTerms } from "@/features/premium-trial/copy";
@@ -16,6 +17,7 @@ export const metadata: Metadata = {
 
 export default async function SignUpPage() {
   const configured = isSupabaseConfigured();
+  const challenge = configured ? authChallenge() : undefined;
   const trialAvailable = await automaticTrialAvailable();
 
   return (
@@ -26,7 +28,7 @@ export default async function SignUpPage() {
           : "Confirme seu e-mail para acessar o painel e configurar sua barbearia."}
       </AccountHeading>
       {!configured && <ConfigAlert />}
-      <SignUpForm disabled={!configured} trialAvailable={trialAvailable} />
+      <SignUpForm challenge={challenge} disabled={!configured} trialAvailable={trialAvailable} />
       <div className="account-alternatives">
         <p>Já tem uma conta? <Link className="account-link" href="/login">Entrar</Link></p>
         <Link className="account-link account-secondary-link" href="/barbearia/barbearia-aurora">

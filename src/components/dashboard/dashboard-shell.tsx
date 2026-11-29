@@ -6,6 +6,7 @@ import {
   UsersRound, Wallet,
 } from "lucide-react";
 import Link from "next/link";
+import { support } from "@/lib/support";
 import { usePathname } from "next/navigation";
 import { useState, useTransition, type ComponentType, type ReactNode } from "react";
 
@@ -223,6 +224,9 @@ export function DashboardShell({
                   <DropdownMenuSeparator />
                   <DropdownMenuItem asChild disabled={!canManage}>
                     <Link href="/dashboard/configuracoes"><Settings aria-hidden /> Configurações</Link>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem asChild>
+                    <Link href={support.path}>Contato e suporte</Link>
                   </DropdownMenuItem>
                   {active && (
                     <DropdownMenuItem asChild>

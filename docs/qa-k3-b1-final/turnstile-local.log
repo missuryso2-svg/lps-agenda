@@ -1,0 +1,16 @@
+{"check":"/signup missing","status":400,"code":"captcha_failed"}
+{"check":"/token?grant_type=password missing","status":400,"code":"captcha_failed"}
+{"check":"/recover missing","status":400,"code":"captcha_failed"}
+{"check":"signup valid","status":200}
+{"check":"login valid","status":200}
+{"check":"recovery known","status":200}
+{"check":"recovery unknown","status":200}
+{"check":"/signup invalid response","status":400,"code":"captcha_failed"}
+{"check":"/token?grant_type=password invalid response","status":400,"code":"captcha_failed"}
+{"check":"/recover invalid response","status":400,"code":"captcha_failed"}
+{"check":"/signup duplicate response","status":400,"code":"captcha_failed"}
+{"check":"/token?grant_type=password duplicate response","status":400,"code":"captcha_failed"}
+{"check":"/recover duplicate response","status":400,"code":"captcha_failed"}
+{"check":"recovery repeated during cooldown","status":429,"code":"over_email_send_rate_limit"}
+PASS loopback GoTrue Turnstile, neutral recovery, Mailpit delivery and recovery cooldown
+QA auth rows removed=1

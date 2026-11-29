@@ -1,0 +1,13 @@
+{"resend_authenticated_acceptance":"Confirme sua conta no LPS Agenda"}
+PASS local SMTP confirmation delivered, correct callback and single use
+{"resend_authenticated_acceptance":"Redefina sua senha do LPS Agenda"}
+PASS local SMTP recovery delivered, password changed, reuse and expiry rejected
+PASS synthetic account removed
+runner_exit=0
+resend_delivery=delivered_for_both_current_messages
+gmail_folder=inbox_for_both_current_messages
+gmail_arrival=2026-11-29_17h05_BRT
+recovery_authentication=spf_pass_dkim_pass_dmarc_pass_recipient_evidence
+confirmation_authentication=not_observed_browser_verification_stopped
+temporary_key=revoked_and_absent_on_reload
+existing_hook_key=present_on_reload

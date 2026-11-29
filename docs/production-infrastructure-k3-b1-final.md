@@ -26,22 +26,38 @@ Sharp converteu logo para WebP 600×520 e foto para WebP 480×480, preservando t
 
 A prova é local, em Node, com a build atual e o Supabase descartável em loopback. Uma versão futura da Vercel deve ser gerada do commit homologado, com o mesmo contrato de variáveis, CSP, callbacks HTTPS, SMTP, acesso ao Storage, flags e versão de schema. O ambiente anterior da Vercel fica disponível. Antes de usar fallback após a janela, verificar o artefato aprovado e rodar smoke com acesso restrito. Rollback de tráfego não desfaz alterações de dados.
 
-## SMTP direto e Supabase Auth
+### Pré-verificação da Vercel hospedada
 
-**SMTP real ainda pendente de habilitar entrega autenticada.** `smtp.resend.com:587` anunciou STARTTLS e negociou **TLS 1.3** com certificado e hostname validados. GoTrue local enviou confirmação e recuperação a Mailpit, e os testes confirmaram callback em loopback, uso único, troca de senha e expiração com fixture controlada. O processo não enviou e-mail externo. A chave de staging segue protegida no hook. A credencial temporária ou seu fornecimento por via local segura ainda requer a decisão solicitada ao proprietário. SPF, DKIM e DMARC de uma mensagem real enviada via SMTP e evidência da caixa de entrada/spam seguem pendentes. A comprovação anterior de SPF, DKIM e DMARC via hook HTTPS é evidência distinta.
+**NO-GO para o smoke hospedado.** A API confirma Vercel Authentication ativa com escopo `all` no projeto existente. Sua implantação mais recente é `production` e corresponde a `8d1e18b`, anterior à candidata. A consulta de billing de Rolling Releases retornou `plan_not_supported` e a consulta de ambientes customizados retornou lista vazia. As respostas são compatíveis com Hobby, mas a API disponível não expôs o nome do plano nem confirmou o custo marginal de uma prévia. A Vercel limita Hobby a uso pessoal e não comercial. As leituras também não comprovaram o isolamento das variáveis Preview para o projeto Supabase de staging. Nenhum deployment foi criado.
 
-O [verificador de transporte](../scripts/ops/resend-smtp-qa.py) permite handshake sem credencial. O [ensaio local](../tests/integration/k3b1-smtp-mailpit.mjs) tem opção `--resend` para encaminhar, após aprovação, uma confirmação e uma recuperação do GoTrue local via SMTP autenticado. Fornecer `LPS_SMTP_QA_RECIPIENT` com o destinatário já aprovado e `LPS_QA_RESEND_SMTP_KEY` ao processo por meio local seguro. O script verifica o destinatário do MIME e restringe o envelope a ele, recusando cópias e assuntos divergentes. O ensaio de expiração extra fica no Mailpit. [STARTTLS](qa-k3-b1-final/smtp-transport.jsonl) · [Prova Mailpit](qa-k3-b1-final/mailpit.log)
+Quando o plano, o escopo autorizado e o custo forem comprovados, usar uma prévia sem alias e sem promoção, fixar o commit candidato e validar antes da build que `NEXT_PUBLIC_SUPABASE_URL`, a chave pública e qualquer credencial de servidor pertencem a `kffhoimijhsddodqxezs`. Configurar callbacks HTTPS exclusivamente na prévia de staging e conferir a versão 37 do ledger. Antes do login, verificar com cliente anônimo que página, assets e API passam pela proteção. Com sessão autorizada, rodar a matriz já validada em Node e complementar cookie Secure e callbacks HTTPS. A matriz cobre login, CSP com nonce, Sharp por imagem válida e inválida, Storage privado com isolamento, MFA AAL2 financeiro, agenda com conflito e trial com fixtures descartáveis ou rollback. Registrar a revisão e o destino consultado, sem valores de credenciais.
 
-O ensaio real exige credencial **Sending access** limitada a `mail.lpsagenda.com.br`, guardada fora do Git, e o destinatário único já aprovado. Os links precisam ser emitidos pela instância GoTrue descartável e apontar a ela e ao callback local. Usar templates atuais, tracking desligado, uma confirmação e uma recuperação, e expiração controlada sem aumentar a franquia autorizada. Se a estação usar Mailpit como captura, encaminhar as mensagens capturadas ao SMTP do Resend só após validar o envelope e o destinatário, e registrar que a captura é local. A verificação deve registrar recebimento na caixa de entrada ou spam e somente os resultados de SPF/DKIM/DMARC e do TLS. A aceitação pelo SMTP não comprova entrega. Nunca copiar os links, códigos, cabeçalhos individuais ou segredos para os logs.
+[Plano Hobby](https://vercel.com/docs/plans/hobby) · [Regras de uso](https://vercel.com/docs/limits/fair-use-guidelines) · [Proteção de deployments](https://vercel.com/docs/deployment-protection)
 
-Plano de proteção de Auth para a aprovação futura:
+## SMTP direto, entrega e revogação
 
-1. Configurar Turnstile no próprio Supabase Auth para cadastro e recuperação. Guardar secret no provedor e servidor, permitir o hostname aprovado e encaminhar `options.captchaToken` nas chamadas de Auth. Manter renovação e uso único do desafio, mensagens neutras de recuperação e bloqueio do cadastro enquanto o piloto aguarda.
-2. Usar chave pública de widget e CSP restrita para `challenges.cloudflare.com`. Conferir nonce e dependências em `script-src` e `frame-src`. Cobrir token ausente, inválido, repetido e válido em teste positivo isolado, inclusive chamada **direta** a GoTrue. A regra da zona ou do Worker não governa `*.supabase.co`.
-3. Antes de abrir um piloto por convite, o hook Before User Created deve conferir lista ou convite válido e identidade, com reserva da concessão no banco. Isso cobre Auth direto na criação. A recuperação precisa de CAPTCHA, rate limit e controle do caminho de envio, pois usa contas existentes. Manter a regra de uma concessão de trial e conter envio por IP e destinatário, com mensagens e códigos de resposta que não revelem existência de conta.
-4. Manter limite inicial de quatro mensagens/hora, monitorar totais Free do Resend e interromper antes da franquia. Homologar Reply-To em caixa monitorada, autenticação do remetente, bounce, spam e entrega real. Em falha, fechar envios de QA e revogar a credencial temporária. O hook restritivo de staging fica intacto.
+**GO para entrega SMTP externa a partir da QA local.** Em 29/11/2026, GoTrue v2.197.0 em loopback e Mailpit geraram as mensagens com os templates profissionais. O verificador encaminhou o MIME de confirmação e o de recuperação a `smtp.resend.com:587`. Usou STARTTLS com validação de certificado e hostname, usuário `resend` e remetente LPS Agenda, `contato@mail.lpsagenda.com.br`. O Resend marcou as duas mensagens como entregues. O Gmail mostrou uma mensagem nova de cada assunto às 17h05 BRT, ambas na caixa de entrada da conta de QA. As conversas agrupavam também mensagens de etapas anteriores.
 
-[SMTP Resend](https://resend.com/docs/send-with-smtp) · [SMTP Supabase](https://supabase.com/docs/guides/auth/auth-smtp) · [CAPTCHA no Auth](https://supabase.com/docs/guides/auth/auth-captcha) · [Rate limits](https://supabase.com/docs/guides/auth/rate-limits) · [Hook de criação](https://supabase.com/docs/guides/auth/auth-hooks/before-user-created-hook)
+- A chave temporária tinha **Sending access** exclusivo para `mail.lpsagenda.com.br`. Foi inserida em prompt mascarado, usada apenas no processo local e revogada após os envios. A lista recarregada confirmou a ausência da chave temporária e a presença da chave do hook existente.
+- O wrapper encaminhou duas mensagens, sem reenvio, com um único destinatário aprovado no envelope SMTP. Validou To e recusou cópias e assuntos divergentes. A regressão anterior de recusa de destinatários permanece registrada. GoTrue local confirmou callback em loopback, uso único, troca de senha e expiração. O terceiro e-mail, usado para simular expiração, ficou no Mailpit. Os links das mensagens entregues foram consumidos no ensaio.
+- SPF, DKIM e DMARC passaram para a recuperação SMTP, conforme o resumo do Gmail fornecido pelo destinatário. O Windows encerrou o Computer Use ao abrir **Mostrar original** porque perdeu a identificação confiável da URL. A confirmação SMTP chegou à caixa de entrada e ainda aguarda leitura dos três resultados. A instalação em Auth hospedado e seus callbacks HTTPS permanecem pendentes.
+- O hook restritivo de staging e o Auth de produção ficaram fora da operação. Dois envios no Resend Free, com US$ 0 de custo incremental previsto. Quatro envios por hora continuam como ponto de partida para futura instalação. A franquia do provedor e a cota agregada de Auth ficaram fora do ensaio.
+
+[Execução sanitizada](qa-k3-b1-final/smtp-real.log) · [Guarda de destinatários](qa-k3-b1-final/smtp-guard.log) · [SMTP Resend](https://resend.com/docs/send-with-smtp) · [Cotas do Resend](https://resend.com/docs/knowledge-base/account-quotas-and-limits) · [SMTP Supabase](https://supabase.com/docs/guides/auth/auth-smtp)
+
+## Turnstile no Supabase Auth
+
+**GO para a prova local do controle nativo.** A suíte inicia uma réplica temporária de GoTrue v2.197.0 com porta publicada exclusivamente no loopback. Usa banco sintético, Mailpit e as chaves públicas de teste do Cloudflare Siteverify. Cadastro, login e recuperação diretamente na API passaram com desafio aceito. Os três endpoints responderam 400 e `captcha_failed` sem token, com resposta de teste inválida e com resposta de teste `timeout-or-duplicate`. A última resposta é produzida pela chave de teste oficial. O replay de um token real no navegador continua pendente. Um e-mail conhecido e um inexistente tiveram resposta HTTP 200 com corpo idêntico. Só a conta existente gerou mensagem. O intervalo por destinatário foi testado com 1h, retornou 429 na solicitação seguinte e suprimiu a mensagem adicional. O usuário de teste e as réplicas foram removidos.
+
+### Ativação futura no ambiente autorizado
+
+1. Criar widget específico do staging com a lista de hostnames autorizados. Configurar o secret exclusivamente em **Auth → Bot and Abuse Protection** no projeto de staging. Publicar apenas a sitekey no aplicativo. Manter o Send Email Hook e os gates fechados. Ensaiar cadastro inicialmente em instância descartável com destinatários restritos.
+2. Carregar o widget explicitamente em login, cadastro e recuperação, com script de `https://challenges.cloudflare.com` e origem permitida somente em `script-src` e `frame-src`, preservando o nonce e a política restante. Validar a entrada e encaminhar `options.captchaToken` para `signInWithPassword`, `signUp` e `resetPasswordForEmail`. Reiniciar o widget após tentativa, expiração ou erro e manter respostas neutras na aplicação.
+3. Homologar antes de abrir cadastro comercial. Enviar o mesmo token real válido duas vezes e comprovar a rejeição do segundo pedido. Repetir a matriz na aplicação e diretamente na API Auth, incluindo limites e ausência de e-mail para abortos. Conferir a cota agregada por configuração e em QA descartável. Cloudflare Access e WAF do aplicativo ficam fora do caminho de `*.supabase.co`.
+4. Antes do piloto por convite, validar o hook **Before User Created** com a política de elegibilidade aprovada, além da restrição do caminho de envio. Preservar a concessão única do trial. O widget no aplicativo e a ativação hospedada seguem pendentes.
+
+[Ensaio reproduzível](../tests/integration/k3b1-turnstile-local.mjs) · [Resultados](qa-k3-b1-final/turnstile-local.log) · [Antiabuso Supabase](https://supabase.com/docs/guides/auth/auth-captcha) · [Limites de Auth](https://supabase.com/docs/guides/auth/rate-limits) · [Chaves de teste Cloudflare](https://developers.cloudflare.com/turnstile/troubleshooting/testing/)
+
 
 ## Backup, MFA, acessibilidade e migrações
 
@@ -50,6 +66,28 @@ Plano de proteção de Auth para a aprovação futura:
 - Janela proposta **quarta-feira, 02/12/2026, 22h–00h BRT**. Ela depende de backup real restaurado, validação dos gestores reais, fallback compatível e aprovação explícita. Manter gates fechados e repetir check de ledger, RLS, roles, Storage, agenda e financeiro antes de cada grupo de migrations. Reagendar se alguma condição falhar. Nenhuma migration foi aplicada nesta etapa.
 
 [Backup e recuperação](backup-and-restore.md#rotina-própria-supabase-free) · [Roteiro MFA e acessibilidade](production-infrastructure-k3-b1.md#sessão-de-gestores-e-acessibilidade)
+
+### Comandos do backup após aprovação
+
+No executor aprovado, iniciar uma sessão PowerShell com o cofre de segredos e os parâmetros documentados no runbook. Usar os caminhos reais aprovados em `LPS_BACKUP_REPOSITORY`, `LPS_BACKUP_DESTINATION` e `LPS_BACKUP_RECOVERY_CONFIG`. Somente então definir `LPS_BACKUP_DESTINATION_APPROVED=1`. O backup usa TLS `verify-full` e PostgreSQL na porta 5432. Para restaurar, obter `LPS_BACKUP_SET` do conjunto verificado e `LPS_BACKUP_RESTORE_DIR` de um volume cifrado e isolado.
+
+```powershell
+$runner = Join-Path $env:LPS_BACKUP_REPOSITORY 'scripts/ops/supabase-free-backup.mjs'
+node $runner backup $env:LPS_BACKUP_DESTINATION $env:LPS_BACKUP_RECOVERY_CONFIG
+if ($LASTEXITCODE -ne 0) { throw "Falha no backup" }
+node $runner verify $env:LPS_BACKUP_SET
+if ($LASTEXITCODE -ne 0) { throw "Falha na verificação autenticada" }
+foreach ($item in 'manifest.json', 'roles.sql', 'database.dump', 'recovery.json') {
+    node $runner extract $env:LPS_BACKUP_SET $item (Join-Path $env:LPS_BACKUP_RESTORE_DIR $item)
+    if ($LASTEXITCODE -ne 0) { throw 'Falha na extração autenticada' }
+}
+pg_restore --list (Join-Path $env:LPS_BACKUP_RESTORE_DIR 'database.dump')
+```
+
+Antes de executar `pg_restore` no destino, revisar o TOC, roles e schemas gerenciados. Confirmar que o alvo isolado está fora dos projetos hospedados, sem SMTP ativo e sem tráfego externo de clientes. Restaurar banco e mídia seguindo o runbook. Conferir hashes, ledger, contagens, RLS, login, Storage, agenda e financeiro. Registrar tempo desde o início da recuperação e reconciliar exclusões e alterações posteriores ao snapshot. Sem executor e destino aprovados, o backup real e a ativação diária permanecem pendentes.
+
+Na sessão de 01/12, para a parte audível, usar a instância restaurada de QA em loopback, atores sintéticos e `K3A3_MANUAL_A11Y=1` no roteiro `tests/integration/k3a2-accessibility-local.mjs`. Verificar que o leitor anuncia labels, erros e estados, que o foco entra e retorna nos diálogos e que as ações de agenda e financeiro são navegáveis nos dois temas. Registrar leitor/versão, tela, sequência e resultado sem registrar códigos MFA. Para os gestores reais, confirmar papel e AAL2 em canal privado e deixar cada pessoa operar o próprio dispositivo. A sessão ainda não ocorreu.
+
 
 ## Consolidação jurídica para o proprietário
 
@@ -62,12 +100,15 @@ Plano de proteção de Auth para a aprovação futura:
 | Retenção por tipo de dado, exceções, descarte e restauração | Abranger conta, clientes, agenda, mídia, trilha, comprovantes e backups. Definir como reaplicar exclusões após restauração. |
 | Operadores e transferências, responsabilidade por incidentes e atendimento da barbearia | Atribuir papéis por finalidade, documentar contratos com fornecedores e revisar com jurídico. |
 
+O proprietário confirmou o nome comercial e o site. WhatsApp já configurado, horários e primeira resposta em até um dia útil foram informados como propostas. Razão social, CNPJ, endereço, Reply-To, canal de privacidade, cancelamento, reembolso e retenção ainda aguardam definição final.
+
 [Termos revisados na K3-B.1](../src/app/termos/page.tsx) · [Privacidade](../src/app/privacidade/page.tsx) · [LGPD](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm)
 
 ## Regressões e entrega
 
 - Vitest: **856/856 em 44 arquivos**, com `--maxWorkers=2`. A primeira execução em paralelo com a QA excedeu o timeout de 5 s no teste de referências a segredos. Na repetição, esse teste passou em menos de 1 s e toda a suíte concluiu sem mudanças nos timeouts.
-- Typecheck, lint, build Next.js, `git diff --check` e Gitleaks passaram. As regressões de execução foram o ensaio Paid, o fallback Node em loopback, PostgreSQL em rollback, Mailpit e STARTTLS Resend. Nenhum e-mail externo foi disparado.
-- Sem deploy da aplicação nesta etapa. O trabalho fica em `codex/staging-k2`. Os únicos dados hospedados escritos e removidos foram as fixtures sintéticas de staging. O backup diário e o Auth de produção permaneceram fora da execução. [Evidências](qa-k3-b1-final/)
+- Typecheck, lint, build Next.js, `git diff --check` e Gitleaks passaram. As regressões de execução foram o ensaio Paid, o fallback Node em loopback, PostgreSQL em rollback, Mailpit e STARTTLS Resend. O checkpoint d39c981 não disparou e-mail externo.
+- As duas mensagens SMTP externas e a prova de Turnstile são do fechamento posterior a d39c981. Vitest foi reexecutado com 856/856 em 44 arquivos. Typecheck e lint também passaram no fechamento. Os resultados de carga, build e fallback Node local são do checkpoint original.
+- Sem deploy da aplicação. O trabalho fica em `codex/staging-k2`. Os únicos dados hospedados escritos e removidos foram as fixtures sintéticas de staging. O backup diário e o Auth de produção permaneceram fora da execução. [Evidências](qa-k3-b1-final/)
 
 [Relatório K3-B.1](production-infrastructure-k3-b1.md) · [Checklist pré-lançamento](pre-launch-checklist.md)

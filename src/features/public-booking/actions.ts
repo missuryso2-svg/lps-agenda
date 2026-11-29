@@ -32,10 +32,13 @@ import type {
 } from "@/features/public-booking/types";
 
 const configMissing =
-  "Supabase não configurado neste ambiente. Preencha o .env e reinicie o servidor.";
+  "Agendamento online temporariamente indisponível. Para consultar horários, fale com a barbearia.";
 
 const genericError =
   "Não foi possível concluir a operação agora. Tente novamente em instantes.";
+
+const unconfirmedBooking =
+  "Não foi possível confirmar a reserva agora. Antes de tentar de novo, consulte a barbearia para verificar se a reserva foi registrada.";
 
 const rateLimited =
   "Muitas tentativas em pouco tempo. Aguarde alguns minutos e tente novamente.";
@@ -51,8 +54,14 @@ function revalidatePublicReservation(slug: string, token: string) {
   revalidatePath(`/agendar/${slug}/reserva/${token}`);
 }
 
-function revalidateDashboard() {
-  revalidatePath("/dashboard", "layout");
+function refreshBookingViews(slug: string, token: string) {
+  try {
+    revalidatePublicReservation(slug, token);
+    revalidatePath("/dashboard", "layout");
+  } catch {
+    // A falha de atualização da página não altera a confirmação do banco.
+    console.error("[public-booking] view refresh unavailable");
+  }
 }
 
 export async function getPublicAvailabilityAction(
@@ -167,11 +176,10 @@ export async function createPublicBookingAction(
         });
       }
 
-      return bookingError(result.message);
+      return bookingError(result.code === "error" ? unconfirmedBooking : result.message);
     }
 
-    revalidatePublicReservation(parsed.data.slug, result.token);
-    revalidateDashboard();
+    refreshBookingViews(parsed.data.slug, result.token);
 
     return {
       status: "success",
@@ -180,7 +188,7 @@ export async function createPublicBookingAction(
       token: result.token,
     };
   } catch {
-    return bookingError(genericError);
+    return bookingError(unconfirmedBooking);
   }
 }
 
@@ -227,8 +235,7 @@ export async function cancelPublicReservationAction(
       return actionError(result.message);
     }
 
-    revalidatePublicReservation(parsed.data.slug, parsed.data.token);
-    revalidateDashboard();
+    refreshBookingViews(parsed.data.slug, parsed.data.token);
 
     return actionSuccess(
       "Reserva cancelada e horário liberado. Até a próxima!",

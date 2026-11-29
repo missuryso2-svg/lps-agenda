@@ -24,7 +24,7 @@ const sections: LegalSection[] = [
     id: "dados",
     title: "2. Quais dados são tratados",
     paragraphs: [
-      "Quando a autenticação está configurada, o Supabase Auth processa e-mail, senha (armazenada de forma criptografada pelo provedor) e metadados necessários à sessão. O perfil da aplicação pode conter nome, e-mail, telefone e avatar.",
+      "Quando a autenticação está configurada, o Supabase Auth processa e-mail, senha (armazenada pelo provedor como hash) e metadados necessários à sessão. O perfil da aplicação pode conter nome, e-mail, telefone e avatar.",
       "Para operar uma barbearia, o sistema pode armazenar nome, identificador público, descrição, telefone, endereço, fuso horário e status da barbearia. O painel também organiza equipe, serviços, clientes e agendamentos, com isolamento por barbearia.",
     ],
     bullets: [
@@ -47,7 +47,7 @@ const sections: LegalSection[] = [
     title: "4. Bases legais e transparência",
     paragraphs: [
       "O tratamento observa os princípios da Lei Geral de Proteção de Dados (LGPD), incluindo finalidade, necessidade, transparência e segurança. As bases legais variam conforme o contexto: execução de contrato para a conta e a operação, cumprimento de obrigação legal e legítimo interesse para segurança, sempre com avaliação de impacto.",
-      "A barbearia é a controladora dos dados de seus clientes. A LPS Solutions atua como operadora da infraestrutura, seguindo instruções documentadas e aplicando medidas técnicas de proteção.",
+      "A LPS Solutions decide sobre o tratamento necessário para gerir contas, prestar suporte, proteger a plataforma e administrar sua relação comercial. Para os dados de clientes usados pela barbearia na gestão de sua agenda, a barbearia decide as finalidades e a LPS Solutions trata os dados sob suas instruções.",
     ],
   },
   {
@@ -73,7 +73,7 @@ const sections: LegalSection[] = [
     id: "seguranca",
     title: "7. Segurança e isolamento",
     paragraphs: [
-      "Todas as tabelas operacionais têm Row Level Security habilitada. O banco verifica o vínculo ativo do usuário antes de liberar leitura ou escrita. O papel de administrador da plataforma é lido de app_metadata do JWT, um campo controlado pelo servidor, e nunca de metadados editáveis pelo usuário.",
+      "Todas as tabelas operacionais têm Row Level Security habilitada. O banco verifica o vínculo ativo do usuário antes de liberar leitura ou escrita. Os acessos administrativos usam permissões controladas pelo servidor. Operações financeiras protegidas exigem uma sessão com segundo fator verificado e permissão financeira ativa.",
       "Chaves de serviço e segredos de gateway permanecem apenas no servidor. A aplicação não envia a chave service role nem o token de webhook ao navegador.",
     ],
   },
@@ -82,7 +82,7 @@ const sections: LegalSection[] = [
     title: "8. Retenção e exclusão",
     paragraphs: [
       "Dados de conta e da barbearia são mantidos enquanto o vínculo existir e enquanto forem necessários à operação ou a obrigações legais. Registros de auditoria podem ser preservados para segurança e rastreabilidade.",
-      "A exclusão de uma conta ou barbearia depende de um fluxo administrativo que ainda será implementado. Nesta versão, pedidos devem ser tratados pelos canais oficiais da LPS Solutions quando publicados.",
+      "O atendimento a pedidos de exclusão exige verificação da identidade e análise das obrigações de retenção. Quando houver cópia de segurança, a remoção segue seu ciclo de expiração e o pedido deve ser respeitado caso seja necessário restaurar dados.",
     ],
   },
   {

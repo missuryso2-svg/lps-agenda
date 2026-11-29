@@ -1,0 +1,24 @@
+{
+  "production": {
+    "ref": "nphxqqbiyudoxntfmiur",
+    "authorized_scope": "auth.enable_signup",
+    "signup_before": true,
+    "signup_after": false,
+    "gateway_disable_signup": true,
+    "declared_post_update_diffs": 0,
+    "manual_trial_gate": false,
+    "migrations": 29,
+    "automatic_trial_schema_present": false,
+    "totp_enrollment_enabled": true,
+    "totp_verification_enabled": true,
+    "verified_totp_factors": 0
+  },
+  "staging": {
+    "ref": "kffhoimijhsddodqxezs",
+    "signup_enabled": false,
+    "restricted_send_email_hook_enabled": true,
+    "automatic_trial_gate": false,
+    "manual_trial_gate": false
+  },
+  "emails_sent": 0
+}

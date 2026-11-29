@@ -55,7 +55,7 @@ export default function GlobalError({
               fontFamily: 'Georgia, "Times New Roman", serif',
             }}
           >
-            Não foi possível renderizar a aplicação.
+            O LPS Agenda está temporariamente indisponível.
           </h1>
           <p
             style={{
@@ -65,8 +65,8 @@ export default function GlobalError({
               color: "#6b655d",
             }}
           >
-            Um erro crítico interrompeu o carregamento. Tente novamente; se
-            persistir, confira os logs do servidor.
+            Tente carregar novamente em instantes. Se acabou de enviar uma
+            reserva, procure a barbearia para confirmar antes de repetir.
           </p>
           {error.digest ? (
             <p

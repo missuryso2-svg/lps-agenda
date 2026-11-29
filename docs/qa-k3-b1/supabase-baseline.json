@@ -1,0 +1,88 @@
+{
+  "checked_at": "2026-11-29T15:03:24.285Z",
+  "projects": [
+    {
+      "project": "production",
+      "measured": {
+        "appointments": 8,
+        "audit_records": 21,
+        "auth_accounts": 3,
+        "barbershops": 2,
+        "connection_limit": 60,
+        "connections": 7,
+        "customers": 6,
+        "database_bytes": 15259315,
+        "logos": 0,
+        "migrations": 29,
+        "payments": 0,
+        "private_photos": 0,
+        "professionals": 4,
+        "storage_bytes": "0",
+        "storage_objects": 0,
+        "storage_sizes_unknown": 0,
+        "subscriptions": 0
+      },
+      "database": "normal",
+      "connections": "normal",
+      "storage": "normal"
+    },
+    {
+      "project": "staging",
+      "measured": {
+        "appointments": 0,
+        "audit_records": 43,
+        "auth_accounts": 0,
+        "barbershops": 0,
+        "connection_limit": 60,
+        "connections": 7,
+        "customers": 0,
+        "database_bytes": 16578227,
+        "logos": 0,
+        "migrations": 37,
+        "payments": 0,
+        "private_photos": 0,
+        "professionals": 0,
+        "storage_bytes": "0",
+        "storage_objects": 0,
+        "storage_sizes_unknown": 0,
+        "subscriptions": 0
+      },
+      "database": "normal",
+      "connections": "normal",
+      "storage": "normal"
+    }
+  ],
+  "organization_storage_bytes": 0,
+  "organization_storage": "normal",
+  "provider_cycle": {
+    "start": "2026-11-10",
+    "end": "2026-12-10",
+    "plan": "Free",
+    "organization": {
+      "egress_uncached_gb": 0.01,
+      "egress_cached_gb": 0,
+      "mau": 58,
+      "edge_invocations": 12,
+      "storage_gb": 0,
+      "db_size_card_gb": 0.032,
+      "log_ingestion_gb": 0.015,
+      "log_query_gb": 0.649
+    },
+    "production": {
+      "egress_uncached_gb": 0.009,
+      "egress_cached_gb": 0,
+      "mau": 2,
+      "edge_invocations": 0,
+      "storage_gb": 0,
+      "db_size_card_gb": 0.031
+    },
+    "staging": {
+      "egress_uncached_gb": 0.001,
+      "egress_cached_gb": 0,
+      "mau": 56,
+      "edge_invocations": 12,
+      "storage_gb": 0,
+      "db_size_card_gb": 0.032
+    }
+  }
+}

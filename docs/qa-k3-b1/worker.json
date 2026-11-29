@@ -1,0 +1,22 @@
+{
+  "workers_in_account": 1,
+  "worker_version": "fa3b49f0-b6d9-4584-b5ec-cc498fb11c4a",
+  "prior_version": "26232e89-fc8b-491f-bb78-9985d1ef61ab",
+  "same_script_etag": false,
+  "cpu_ms": 1000,
+  "previews_enabled": false,
+  "workers_dev": true,
+  "anonymous_status": 302,
+  "anonymous_redirects_to_access": true,
+  "authenticated_status": 200,
+  "strict_csp": true,
+  "images_binding": "images",
+  "supabase_url": "https://kffhoimijhsddodqxezs.supabase.co",
+  "service_role_binding": "secret_text",
+  "workers_plan": "Paid",
+  "base_usd_month": 5,
+  "usd_overage_on_panel": 0,
+  "usage_block_trigger_usd": 0.01,
+  "email_on_usage_block": true,
+  "policy_excludes_base": true
+}

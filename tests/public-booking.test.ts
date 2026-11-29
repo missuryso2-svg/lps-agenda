@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { revalidatePath } from "next/cache";
 
 import { FakeSupabase, type FakeRow } from "./helpers/fake-supabase";
 import type { Database } from "@/types/database";
@@ -1148,6 +1149,32 @@ describe("actions públicas e rate limiting", () => {
       phone: "11987654321",
       email: "ana@exemplo.com",
     });
+  });
+
+  it("orienta verificar uma reserva com resultado indeterminado antes de repetir", async () => {
+    const db = setupDb(baseSeed({ appointments: [] }));
+    db.failNext("appointments", "08006", "insert");
+
+    const result = await createPublicBookingAction(actionBookingInput());
+
+    expect(result).toMatchObject({
+      status: "error",
+      message: expect.stringContaining("verificar se a reserva foi registrada"),
+    });
+    expect(result).not.toHaveProperty("token");
+    expect(db.getRows("appointments")).toHaveLength(0);
+  });
+
+  it("preserva a confirmação gravada mesmo se a revalidação falhar", async () => {
+    const db = setupDb(baseSeed({ appointments: [] }));
+    vi.mocked(revalidatePath).mockImplementationOnce(() => {
+      throw new Error("cache indisponível");
+    });
+
+    const result = await createPublicBookingAction(actionBookingInput());
+
+    expect(result).toMatchObject({ status: "success", token: expect.any(String) });
+    expect(db.getRows("appointments")).toHaveLength(1);
   });
 
   it("bloqueia chamada direta à action pública sem criar cliente nem reserva", async () => {

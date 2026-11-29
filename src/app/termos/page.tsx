@@ -54,7 +54,9 @@ const sections: LegalSection[] = [
     title: "5. Planos e pagamentos",
     paragraphs: [
       "Para novas contratações, a LPS Solutions negocia plano, mensalidade e vencimentos diretamente com a barbearia. O operador financeiro registra o acordo e confirma cada pagamento por Pix após conferir o crédito.",
-      "Criar uma conta ou abrir uma conversa comercial não gera mensalidade. As assinaturas legadas do Asaas seguem as condições e o histórico do contrato existente.",
+      "Quando a oferta estiver disponível, uma barbearia elegível recebe sete dias grátis do plano Premium uma única vez. O trial termina ao final do prazo e não se converte automaticamente em assinatura paga. Criar conta ou iniciar uma conversa comercial também não gera cobrança.",
+      "Após a expiração, a barbearia pode consultar seus dados. Novas reservas online ficam indisponíveis até haver cobertura de um plano ativo. Em contratações manuais, a confirmação do Pix habilita a cobertura conforme os termos acordados.",
+      "Solicitações de cancelamento de um plano pago serão tratadas pelo canal oficial de atendimento e conforme o acordo contratado e os direitos aplicáveis. As assinaturas legadas do Asaas seguem as condições e o histórico do contrato existente.",
     ],
   },
   {

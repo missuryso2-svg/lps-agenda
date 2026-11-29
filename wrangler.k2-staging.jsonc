@@ -5,6 +5,7 @@
   "main": "worker.j1.mjs",
   "compatibility_date": "2026-11-25",
   "compatibility_flags": ["nodejs_compat"],
+  "limits": { "cpu_ms": 1000 },
   // Enable workers.dev only after verifying the individual Access policy for this Worker.
   "workers_dev": false,
   "preview_urls": false,

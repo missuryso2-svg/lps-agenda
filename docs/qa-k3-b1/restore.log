@@ -1,0 +1,5 @@
+{"backup":"verified","files":7,"storage_objects":4,"startedAt":"2026-11-29T15:15:18.679Z"}
+{"verification":"passed","files":7}
+PASS cipher authentication rejects modified data, wrong key and wrong source
+{"extraction":"verified","member":"database.dump"}
+{"recovery":"passed","backup_ms":1124,"database_restore_ms":2040}

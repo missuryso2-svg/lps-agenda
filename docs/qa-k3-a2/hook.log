@@ -1,0 +1,11 @@
+K3-A.2 · Supabase staging, simulation
+PASS function: unsigned 401, expired 401, signed unauthorized recipient 403
+PASS function: signed approved-recipient synthetic payload 200; replay 200, no new reservation
+PASS Auth hook config readback: no declared drift after configuring the staging Send Email Hook
+PASS direct Auth signup: HTTP 422, signup_disabled
+PASS direct Auth recovery: synthetic existing account was denied by the hook (403); GoTrue returns generic 500
+PASS synthetic Auth account removed; zero remaining synthetic accounts or shops in the staging prefix
+PASS local PostgreSQL granted only service_role reserve/complete; duplicate and hourly quota rejected
+PASS local PostgreSQL concurrent reservation: one out of five for one challenge; four reservations per rolling hour
+PASS database readback: 37 migrations; manual_gate=false; automatic_gate=false
+MODE simulate; no Resend credential or external delivery

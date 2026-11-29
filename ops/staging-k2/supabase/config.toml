@@ -3,3 +3,11 @@ project_id = "lps-agenda-staging"
 [auth]
 enable_signup = false
 enable_anonymous_sign_ins = false
+
+[auth.rate_limit]
+email_sent = 4
+
+[auth.hook.send_email]
+enabled = true
+uri = "https://kffhoimijhsddodqxezs.supabase.co/functions/v1/k3a2-auth-email"
+secrets = "env(K3A2_EMAIL_SIGNING_SECRET)"

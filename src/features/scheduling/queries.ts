@@ -34,7 +34,9 @@ import { timeToMinutes } from "@/lib/validation/schedule";
 import type { Database } from "@/types/database";
 
 type Supabase = Awaited<ReturnType<typeof createClient>>;
-type AppointmentRow = Database["public"]["Tables"]["appointments"]["Row"];
+type AgendaAppointmentRow = Pick<Database["public"]["Tables"]["appointments"]["Row"],
+  "id" | "customer_id" | "barber_id" | "service_id" | "starts_at" | "ends_at" |
+  "status" | "price_cents" | "notes" | "cancel_reason">;
 
 function rangesFromBusinessHours(
   rows: Array<{
@@ -108,7 +110,7 @@ function weekStartDate(date: string): string {
 
 async function resolveAppointments(
   supabase: Supabase,
-  rows: AppointmentRow[],
+  rows: AgendaAppointmentRow[],
 ): Promise<AgendaAppointment[]> {
   if (rows.length === 0) {
     return [];
@@ -326,7 +328,7 @@ export async function getAgendaPageData({
 
   let appointmentsQuery = supabase
     .from("appointments")
-    .select("*")
+    .select("id, customer_id, barber_id, service_id, starts_at, ends_at, status, price_cents, notes, cancel_reason")
     .eq("barbershop_id", barbershopId)
     .lt("starts_at", rangeEnd.toISOString())
     .gt("ends_at", rangeStart.toISOString());

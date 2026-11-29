@@ -1,0 +1,18 @@
+{
+  "window_from": "2026-11-28T22:23:36Z",
+  "window_to": "2026-11-28T22:24:42Z",
+  "metrics": {
+    "quantiles": {
+      "cpuTimeP50": 41093,
+      "cpuTimeP99": 278992,
+      "memoryUsageBytesP99": 61682230,
+      "wallTimeP50": 865767,
+      "wallTimeP99": 3228800
+    },
+    "sum": {
+      "errors": 0,
+      "requests": 41
+    }
+  },
+  "errors": []
+}

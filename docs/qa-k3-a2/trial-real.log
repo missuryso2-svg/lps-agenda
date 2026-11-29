@@ -1,0 +1,17 @@
+2026-11-29 · protected staging, Resend Free
+PASS DNSSEC validated in parent and recursive resolvers; records matched both authoritative servers
+PASS Resend verified all three records; sending-only key restricted to the authorized domain
+PASS signup received in Inbox; Gmail confirmed SPF, DKIM and DMARC PASS
+PASS signup callback established an HTTPS staging session and opened onboarding
+PASS recovery received in Inbox; callback reached reset screen; user completed synthetic password change
+PASS prior signup and recovery links rejected as otp_expired without new sessions
+PASS fresh recovery received in Inbox and rejected after aging only the synthetic fixture
+PASS public signup and trial windows closed; Supabase Auth email limit configured to four per hour
+PASS first eligible synthetic shop, Premium, seven days, welcome modal, days remaining
+PASS synthetic service, professional and booking appeared in agenda
+PASS 11th active professional rejected in rollback; expiry cut-off and no automatic payment
+PASS expired fixture blocked new public bookings while retaining existing appointment
+PASS second trial denied; manual agreement, invoice and synthetic Pix idempotency proved in rollback
+PASS synthetic account and shop removed; signup disabled; manual and automatic gates false
+PASS staging PostgreSQL legacy regression: five suites passed in rollback, including AAL2 finance
+COST USD 0; Resend 3/100 daily, 3/3000 monthly

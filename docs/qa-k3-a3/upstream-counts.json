@@ -1,0 +1,71 @@
+{
+  "dataset": "Supabase staging edge_logs",
+  "windows_utc": {
+    "before": "2026-11-29 14:37:35–14:37:49",
+    "after": "2026-11-29 14:38:02–14:38:16"
+  },
+  "grouped": [
+    {
+      "appointments": 18,
+      "auth": 36,
+      "lengths": 99,
+      "phase": "after",
+      "projected": 18,
+      "recorded_bytes": 5643,
+      "rest": 234,
+      "role": "authenticated",
+      "rpc": 18,
+      "total": 288
+    },
+    {
+      "appointments": 0,
+      "auth": 0,
+      "lengths": 0,
+      "phase": "after",
+      "projected": 0,
+      "recorded_bytes": 0,
+      "rest": 0,
+      "role": "service_role",
+      "rpc": 36,
+      "total": 36
+    },
+    {
+      "appointments": 18,
+      "auth": 35,
+      "lengths": 99,
+      "phase": "before",
+      "projected": 0,
+      "recorded_bytes": 5643,
+      "rest": 234,
+      "role": "authenticated",
+      "rpc": 18,
+      "total": 287
+    },
+    {
+      "appointments": 0,
+      "auth": 0,
+      "lengths": 0,
+      "phase": "before",
+      "projected": 0,
+      "recorded_bytes": 0,
+      "rest": 0,
+      "role": "service_role",
+      "rpc": 36,
+      "total": 36
+    }
+  ],
+  "before_first_request": {
+    "window_utc": [
+      "2026-11-29T14:37:34Z",
+      "2026-11-29T14:37:35Z"
+    ],
+    "method": "GET",
+    "path": "/auth/v1/user",
+    "total": 1
+  },
+  "totals": {
+    "before": 324,
+    "after": 324
+  },
+  "query": "SELECT if(timestamp < toDateTime('2026-11-29 14:37:55','UTC'),'before','after') AS phase, log_attributes['request.sb.jwt.authorization.payload.role'] AS role,\n countIf(startsWith(log_attributes['request.path'],'/rest/v1/rpc/')) AS rpc,\n countIf(startsWith(log_attributes['request.path'],'/rest/v1/') AND NOT startsWith(log_attributes['request.path'],'/rest/v1/rpc/')) AS rest,\n countIf(startsWith(log_attributes['request.path'],'/auth/v1/')) AS auth,\n countIf(log_attributes['request.path']='/rest/v1/appointments') AS appointments,\n countIf(log_attributes['request.path']='/rest/v1/appointments' AND position(log_attributes['request.search'],'cancel_reason')>0) AS projected,\n countIf(notEmpty(log_attributes['response.headers.content_length'])) AS lengths,\n sum(toUInt64OrZero(log_attributes['response.headers.content_length'])) AS recorded_bytes,\n count() AS total\nFROM logs\nWHERE source='edge_logs' AND (formatDateTime(timestamp,'%H:%i:%S','UTC') BETWEEN '14:37:35' AND '14:37:49' OR formatDateTime(timestamp,'%H:%i:%S','UTC') BETWEEN '14:38:02' AND '14:38:16')\nGROUP BY phase, role ORDER BY phase, role"
+}

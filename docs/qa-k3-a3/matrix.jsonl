@@ -1,0 +1,18 @@
+{"full_row_bytes":634,"agenda_projection_bytes":377}
+{"screen":"login","color":"light","heading":"Entre na sua conta.","unnamed":0,"focus":5,"overflow":0,"reduced":true,"upstream_calls":{},"bytes":39192}
+{"screen":"painel","color":"light","heading":"Hoje na barbearia","unnamed":0,"focus":5,"overflow":0,"reduced":true,"upstream_calls":{"auth":2,"rest":15,"rpc":2},"bytes":57768}
+{"screen":"agenda","color":"light","heading":"Agenda diária","unnamed":0,"focus":5,"overflow":0,"reduced":true,"upstream_calls":{"auth":2,"rest":15,"rpc":3},"bytes":62063}
+{"screen":"agenda-semana","color":"light","heading":"Agenda semanal","unnamed":0,"focus":5,"overflow":0,"reduced":true,"upstream_calls":{"auth":2,"rest":11,"rpc":3},"bytes":63371}
+{"screen":"servicos","color":"light","heading":"Serviços","unnamed":0,"focus":5,"overflow":0,"reduced":true,"modal":true,"upstream_calls":{"auth":2,"rest":4,"rpc":2},"bytes":64949}
+{"screen":"equipe","color":"light","heading":"Equipe","unnamed":0,"focus":5,"overflow":0,"reduced":true,"modal":true,"upstream_calls":{"auth":2,"rest":9,"rpc":4},"bytes":66754}
+{"screen":"agendamento","color":"light","heading":"Barbearia sintética acessibilidade","unnamed":0,"focus":5,"overflow":0,"reduced":true,"upstream_calls":{"rest":5,"rpc":1},"bytes":33273}
+{"screen":"financeiro","color":"light","heading":"Visão financeira","unnamed":0,"focus":5,"overflow":0,"reduced":true,"upstream_calls":{"auth":2,"rpc":2},"bytes":40961}
+{"screen":"login","color":"dark","heading":"Entre na sua conta.","unnamed":0,"focus":5,"overflow":0,"reduced":true,"upstream_calls":{},"bytes":39192}
+{"screen":"painel","color":"dark","heading":"Hoje na barbearia","unnamed":0,"focus":5,"overflow":0,"reduced":true,"upstream_calls":{"auth":2,"rest":15,"rpc":2},"bytes":57668}
+{"screen":"agenda","color":"dark","heading":"Agenda diária","unnamed":0,"focus":5,"overflow":0,"reduced":true,"upstream_calls":{"auth":2,"rest":15,"rpc":3},"bytes":62063}
+{"screen":"agenda-semana","color":"dark","heading":"Agenda semanal","unnamed":0,"focus":5,"overflow":0,"reduced":true,"upstream_calls":{"auth":2,"rest":11,"rpc":3},"bytes":63371}
+{"screen":"servicos","color":"dark","heading":"Serviços","unnamed":0,"focus":5,"overflow":0,"reduced":true,"modal":true,"upstream_calls":{"auth":2,"rest":4,"rpc":2},"bytes":64949}
+{"screen":"equipe","color":"dark","heading":"Equipe","unnamed":0,"focus":5,"overflow":0,"reduced":true,"modal":true,"upstream_calls":{"auth":2,"rest":9,"rpc":4},"bytes":66754}
+{"screen":"agendamento","color":"dark","heading":"Barbearia sintética acessibilidade","unnamed":0,"focus":5,"overflow":0,"reduced":true,"upstream_calls":{"rest":5,"rpc":1},"bytes":33273}
+{"screen":"financeiro","color":"dark","heading":"Visão financeira","unnamed":0,"focus":5,"overflow":0,"reduced":true,"upstream_calls":{"auth":2,"rpc":2},"bytes":40961}
+{"cleanup":"PASS"}

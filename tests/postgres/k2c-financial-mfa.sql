@@ -38,6 +38,12 @@ select pg_temp.rejected('operator cannot manage grants even at AAL2','select pub
 select set_config('request.jwt.claims', :'manager_jwt', true) as claims \gset
 select pg_temp.verify('live AAL2 TOTP grants manager capability and registry read',
   public.finance_capability()='manager' and exists(select from public.finance_operator_list()));
+select public.finance_operator(:'operator', 'revoke', 'Synthetic immediate revocation');
+select set_config('request.jwt.claims', :'aal2', true) as claims \gset
+select pg_temp.rejected('revoked operator loses capability with the same live AAL2 JWT','select public.finance_capability()','42501');
+select pg_temp.rejected('revoked operator cannot confirm Pix with the same live AAL2 JWT','select public.finance_confirm_pix(null,null,null,null,1,now(),true)','42501');
+select set_config('request.jwt.claims', :'manager_jwt', true) as claims \gset
+select public.finance_operator(:'operator', 'operator', 'Synthetic restoration for session tests');
 reset session authorization;
 
 update auth.sessions set not_after=now()-interval '1 second' where id=:'session';

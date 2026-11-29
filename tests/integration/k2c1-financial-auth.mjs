@@ -158,8 +158,16 @@ try {
 
   ok(await manager.db.rpc("finance_operator", { target: uid(ordinary), permission: "operator", reason: run }));
   assert.equal(ok(await ordinary.db.rpc("finance_capability")), "operator");
+  const jwtBeforeRevoke = await accessToken(ordinary.db);
   ok(await manager.db.rpc("finance_operator", { target: uid(ordinary), permission: "revoke", reason: run }));
-  assert.equal((await ordinary.db.rpc("finance_capability")).error?.code, "42501");
+  const withOldJwt = rpcWithToken(jwtBeforeRevoke);
+  assert.equal((await withOldJwt.rpc("finance_capability")).error?.code, "42501");
+  const deniedAfterRevoke = await withOldJwt.rpc("finance_confirm_pix", {
+    op: randomUUID(), shop: randomUUID(), contract: randomUUID(), invoice: randomUUID(),
+    received_cents: 1, credited_at: new Date().toISOString(), checked: true,
+  });
+  assert.equal(deniedAfterRevoke.error?.code, "42501");
+  console.log("PASS same live AAL2 JWT denied financial read and Pix immediately after grant revocation");
   const audit = ok(await manager.db.rpc("finance_operator_list"));
   assert.ok(audit.some(row => row.user_id === uid(ordinary) && row.revoked_at));
   assert.ok(query(`select case when exists(select from private.financial_operators

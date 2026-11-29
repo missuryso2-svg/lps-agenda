@@ -1,0 +1,15 @@
+psql:k2c-financial-mfa.sql:27: NOTICE:  PASS AAL1 operator cannot read private financial data
+psql:k2c-financial-mfa.sql:28: NOTICE:  PASS AAL1 operator cannot confirm Pix directly
+psql:k2c-financial-mfa.sql:30: NOTICE:  PASS AAL2 ordinary user still lacks a grant
+psql:k2c-financial-mfa.sql:32: NOTICE:  PASS malformed session identifier denied
+psql:k2c-financial-mfa.sql:34: NOTICE:  PASS foreign AAL2 session denied
+psql:k2c-financial-mfa.sql:36: NOTICE:  PASS live AAL2 TOTP grants operator capability
+psql:k2c-financial-mfa.sql:37: NOTICE:  PASS operator cannot manage grants even at AAL2
+psql:k2c-financial-mfa.sql:40: NOTICE:  PASS live AAL2 TOTP grants manager capability and registry read
+psql:k2c-financial-mfa.sql:43: NOTICE:  PASS revoked operator loses capability with the same live AAL2 JWT
+psql:k2c-financial-mfa.sql:44: NOTICE:  PASS revoked operator cannot confirm Pix with the same live AAL2 JWT
+psql:k2c-financial-mfa.sql:53: NOTICE:  PASS expired server session denied
+psql:k2c-financial-mfa.sql:61: NOTICE:  PASS removed verification denied despite old JWT
+psql:k2c-financial-mfa.sql:67: NOTICE:  PASS revoked manager session denied despite old JWT
+psql:k2c-financial-mfa.sql:72: NOTICE:  PASS no direct grants on Auth tables for REST roles
+ROLLBACK

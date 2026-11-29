@@ -13,8 +13,10 @@ const { K3A2_QA_ROOT, C2_QA_PLAYWRIGHT, C2_QA_CHROME,
 assert.match(K3A2_QA_ROOT ?? "", /[\\/]lps-qa-k3a-7604190$/);
 assert.equal(NEXT_PUBLIC_SUPABASE_URL, "http://127.0.0.1:59911");
 const app = "http://127.0.0.1:59932";
+const manual = process.env.K3A3_MANUAL_A11Y === "1";
 const side = "lps-k3a-restore-7604190";
-const repo = process.cwd(), work = join(K3A2_QA_ROOT, "k3a2-a11y");
+const repo = process.cwd();
+const work = process.env.K3A3_USE_CURRENT_BUILD === "1" ? repo : join(K3A2_QA_ROOT, "k3a2-a11y");
 const db = "supabase_db_" + side;
 assert.equal(execFileSync("docker", ["port", "supabase_kong_" + side, "8000/tcp"], { encoding: "utf8" }).trim(), "127.0.0.1:59911");
 
@@ -109,7 +111,7 @@ try {
   }
   assert.ok(ready);
   const { chromium } = await import(pathToFileURL(C2_QA_PLAYWRIGHT).href);
-  browser = await chromium.launch({ executablePath: C2_QA_CHROME });
+  browser = await chromium.launch({ executablePath: C2_QA_CHROME, headless: !manual });
 
   for (const color of ["light", "dark"]) {
     for (const [name, path, session] of [
@@ -156,12 +158,18 @@ try {
         if (name === "servicos" || name === "equipe") {
           const label = name === "servicos" ? "Novo serviço" : "Novo profissional";
           const trigger = page.getByRole("button", { name: label, exact: true });
-          await trigger.click();
+          await trigger.focus();
+          await page.keyboard.press("Enter");
           const dialog = page.getByRole("dialog", { name: label });
           await dialog.waitFor({ timeout: 5000 });
+          await page.waitForFunction(() => Boolean(document.activeElement?.closest('[role="dialog"]')));
+          await page.keyboard.press("Shift+Tab");
           const trapped = await dialog.evaluate(element => element.contains(document.activeElement));
           await page.keyboard.press("Escape");
           await dialog.waitFor({ state: "hidden", timeout: 5000 });
+          try {
+            await page.waitForFunction(text => document.activeElement?.textContent.trim() === text, label, { timeout: 1000 });
+          } catch { /* Record exact focus below. */ }
           modal = trapped && await trigger.evaluate(element => element === document.activeElement);
           if (!modal) process.exitCode = 1;
         }
@@ -172,6 +180,26 @@ try {
         if (!focus || unnamed || layout.overflow || !layout.reduced) process.exitCode = 1;
       } finally { await context.close(); }
     }
+  }
+  if (manual) {
+    for (const [account, path] of [[owner, "/dashboard/agenda?date=" + day], [finance, "/admin/assinaturas"]]) {
+      const context = await browser.newContext({ colorScheme: "dark", locale: "pt-BR" });
+      await context.route("**/*", route => {
+        const origin = new URL(route.request().url()).origin;
+        return [app, NEXT_PUBLIC_SUPABASE_URL].includes(origin) ? route.continue() : route.abort();
+      });
+      await context.addCookies(cookies(account));
+      const page = await context.newPage();
+      const result = await page.goto(app + path);
+      assert.ok(result?.ok() && new URL(page.url()).pathname === path.split("?")[0]);
+    }
+    output({ manual: "READY", owner: "/dashboard/agenda", finance: "/admin/assinaturas", expires_after_minutes: 45 });
+    const expiry = new AbortController();
+    await Promise.race([
+      new Promise(resolve => browser.once("disconnected", resolve)),
+      pause(45 * 60_000, undefined, { signal: expiry.signal }),
+    ]);
+    expiry.abort();
   }
 } catch (error) {
   output({ failed: current, type: error.cause?.code ?? error.name,

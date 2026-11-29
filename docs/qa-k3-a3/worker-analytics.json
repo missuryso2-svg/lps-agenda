@@ -1,0 +1,40 @@
+[
+  {
+    "utc_from": "2026-11-29T14:37:22.7384880Z",
+    "phase": "before",
+    "utc_to": "2026-11-29T14:37:55.8092950Z",
+    "rows": {
+      "quantiles": {
+        "cpuTimeP50": 40503,
+        "cpuTimeP99": 301071,
+        "memoryUsageBytesP99": 41978130,
+        "wallTimeP50": 1080896,
+        "wallTimeP99": 2286358
+      },
+      "sum": {
+        "errors": 0,
+        "requests": 19
+      }
+    },
+    "errors": []
+  },
+  {
+    "utc_from": "2026-11-29T14:37:56.8092950Z",
+    "phase": "after",
+    "utc_to": "2026-11-29T14:38:21.3613363Z",
+    "rows": {
+      "quantiles": {
+        "cpuTimeP50": 49924,
+        "cpuTimeP99": 323037,
+        "memoryUsageBytesP99": 42624344,
+        "wallTimeP50": 1192333,
+        "wallTimeP99": 1925435
+      },
+      "sum": {
+        "errors": 0,
+        "requests": 19
+      }
+    },
+    "errors": []
+  }
+]

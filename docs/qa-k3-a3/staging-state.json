@@ -1,0 +1,20 @@
+{
+  "worker_version": "26232e89-fc8b-491f-bb78-9985d1ef61ab",
+  "workers_dev": true,
+  "previews_enabled": false,
+  "signed_in_strict_csp": true,
+  "anonymous_protected": true,
+  "images_binding_type": "images",
+  "supabase_ref": "kffhoimijhsddodqxezs",
+  "signup_enabled": false,
+  "send_email_hook": "k3a2-auth-email",
+  "send_email_hook_enabled": true,
+  "restriction_secret_present": true,
+  "database": {
+    "auth_users": 0,
+    "auto": false,
+    "manual": false,
+    "migrations": 37,
+    "tenants": 0
+  }
+}

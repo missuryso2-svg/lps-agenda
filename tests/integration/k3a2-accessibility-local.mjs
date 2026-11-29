@@ -1,18 +1,21 @@
 import assert from "node:assert/strict";
-import { randomUUID, createHmac } from "node:crypto";
+import { createHash, randomUUID, createHmac } from "node:crypto";
 import { spawn, execFileSync } from "node:child_process";
 import { createInterface } from "node:readline";
+import { readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { setTimeout as pause } from "node:timers/promises";
 import { createClient } from "@supabase/supabase-js";
 import { createServerClient } from "@supabase/ssr";
+import sharp from "sharp";
 
 const { K3A2_QA_ROOT, C2_QA_PLAYWRIGHT, C2_QA_CHROME,
   NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY, SUPABASE_SERVICE_ROLE_KEY } = process.env;
 assert.match(K3A2_QA_ROOT ?? "", /[\\/]lps-qa-k3a-7604190$/);
 assert.equal(NEXT_PUBLIC_SUPABASE_URL, "http://127.0.0.1:59911");
 const app = "http://127.0.0.1:59932";
+const fallback = process.env.K3B1_NODE_FALLBACK === "1";
 const manual = process.env.K3A3_MANUAL_A11Y === "1";
 const side = "lps-k3a-restore-7604190";
 const repo = process.cwd();
@@ -30,7 +33,7 @@ function data(result) {
 }
 const cookies = actor => [...actor.jar.values()].filter(({ value }) => value).map(({ name, value }) => ({ name, value, url: app }));
 const admin = createClient(NEXT_PUBLIC_SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false, autoRefreshToken: false } });
-const accounts = [], tag = "k3a2-a11y-" + randomUUID(), tenant = randomUUID();
+const accounts = [], objects = [], tag = "k3a2-a11y-" + randomUUID(), tenant = randomUUID();
 const output = data => console.log(JSON.stringify(data));
 let browser, server, monitor, current = "preflight", granted = false, shop = false;
 const traces = new Map();
@@ -45,7 +48,7 @@ async function actor(label) {
     cookies: { getAll: () => [...jar.values()], setAll: items => items.forEach(item => jar.set(item.name, item)) },
   });
   data(await client.auth.signInWithPassword(details));
-  return { user, client, jar };
+  return { user, client, jar, details };
 }
 function otp(secret) {
   const charset = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
@@ -110,6 +113,64 @@ try {
     if (!ready) await pause(300);
   }
   assert.ok(ready);
+  if (fallback) {
+    current = "fallback_login_and_csp";
+    const manifest = JSON.parse(readFileSync(join(work, ".next/server/server-reference-manifest.json"), "utf8"));
+    const login = Object.entries(manifest.node).find(([, entry]) => entry.exportedName === "signInAction")?.[0];
+    assert.match(login ?? "", /^[a-f0-9]{42}$/);
+    const first = await fetch(app + "/login");
+    const second = await fetch(app + "/login");
+    const policy = first.headers.get("content-security-policy") ?? "";
+    const nonce = /'nonce-([^']+)'/.exec(policy)?.[1];
+    assert.ok(nonce && (await first.text()).includes('nonce="' + nonce + '"'));
+    assert.match(policy, /strict-dynamic/);
+    assert.ok(!second.headers.get("content-security-policy")?.includes(nonce));
+    const signedIn = await fetch(app + "/login", {
+      method: "POST", redirect: "manual",
+      headers: { origin: app, accept: "text/x-component", "content-type": "text/plain;charset=UTF-8", "next-action": login },
+      body: JSON.stringify([owner.details, "/dashboard"]),
+    });
+    assert.ok([200, 303].includes(signedIn.status));
+    assert.ok(signedIn.headers.getSetCookie().some(cookie => /sb-.*auth-token/.test(cookie) && /SameSite=Lax/i.test(cookie)));
+    const unprotectedFinance = await fetch(app + "/admin/assinaturas", { redirect: "manual" });
+    assert.match(unprotectedFinance.headers.get("location") ?? await unprotectedFinance.text(), /\/login|acesso-negado/);
+    const renewed = data(await finance.client.auth.refreshSession()).session;
+    assert.ok(renewed.access_token);
+    assert.equal(data(await finance.client.rpc("finance_capability")), "manager");
+    assert.equal((await owner.client.rpc("finance_capability")).error?.code, "42501");
+    output({ node_auth: "PASS", nonce_rotation: "PASS", mfa_and_session_refresh: "PASS" });
+
+    current = "fallback_sharp_and_storage";
+    const cookie = cookies(owner).map(({ name, value }) => name + "=" + value).join("; ");
+    const png = await sharp({ create: { width: 600, height: 520, channels: 4, background: "transparent" } }).png().toBuffer();
+    for (const [path, bucket, headers, ref, dimensions] of [
+      ["/api/barbershop/logo", "barbershop-logos", { "x-logo-shop": tenant,
+        "x-logo-version": createHash("sha256").update("").digest("base64url") }, "logoUrl", [600, 520]],
+      ["/api/equipe/foto/" + barber, "barber-photos", { "x-photo-version": "" }, "key", [480, 480]],
+    ]) {
+      const init = { method: "POST", headers: { origin: app, cookie, "content-type": "image/png", ...headers } };
+      const invalid = await fetch(app + path, { ...init, body: "invalid PNG" });
+      assert.ok([400, 415, 422].includes(invalid.status));
+      const uploaded = await fetch(app + path, { ...init, body: png });
+      assert.equal(uploaded.status, 200, bucket);
+      const value = (await uploaded.json())[ref];
+      let key = value;
+      if (ref === "logoUrl") {
+        const url = new URL(value);
+        assert.equal(url.origin, NEXT_PUBLIC_SUPABASE_URL);
+        key = decodeURIComponent(url.pathname.split("/" + bucket + "/")[1]);
+      }
+      assert.ok(key.startsWith(tenant + "/"));
+      objects.push({ bucket, key });
+      const file = data(await admin.storage.from(bucket).download(key));
+      const info = await sharp(Buffer.from(await file.arrayBuffer())).metadata();
+      assert.deepEqual([info.format, info.width, info.height, info.hasAlpha], ["webp", ...dimensions, true]);
+      if (bucket === "barber-photos") {
+        assert.ok((await finance.client.storage.from(bucket).download(key)).error);
+      }
+      output({ node_storage: "PASS", bucket, dimensions, invalid_rejected: true });
+    }
+  }
   const { chromium } = await import(pathToFileURL(C2_QA_PLAYWRIGHT).href);
   browser = await chromium.launch({ executablePath: C2_QA_CHROME, headless: !manual });
 
@@ -211,6 +272,7 @@ try {
   monitor?.close();
   try {
     if (granted) sql("delete from private.financial_operators where grant_reason='" + tag + "'");
+    for (const { bucket, key } of objects) data(await admin.storage.from(bucket).remove([key]));
     if (shop) data(await admin.from("barbershops").delete().eq("slug", tag).eq("id", tenant));
     for (const id of accounts) data(await admin.auth.admin.deleteUser(id));
     output({ cleanup: "PASS" });

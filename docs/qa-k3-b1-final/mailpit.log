@@ -1,0 +1,3 @@
+PASS local SMTP confirmation delivered, correct callback and single use
+PASS local SMTP recovery delivered, password changed, reuse and expiry rejected
+PASS synthetic account removed

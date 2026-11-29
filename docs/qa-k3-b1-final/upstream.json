@@ -1,0 +1,45 @@
+{
+  "window_utc": [
+    "2026-11-29T19:46:22Z",
+    "2026-11-29T19:48:21Z"
+  ],
+  "source": "Supabase edge_logs",
+  "routes": [
+    {
+      "calls": 109,
+      "http5xx": 0,
+      "kind": "auth",
+      "lengths": 3,
+      "recorded_bytes": 87,
+      "upstream_p50_ms": 3,
+      "upstream_p95_ms": 82.39999999999992
+    },
+    {
+      "calls": 569,
+      "http5xx": 0,
+      "kind": "rest",
+      "lengths": 193,
+      "recorded_bytes": 9772,
+      "upstream_p50_ms": 2,
+      "upstream_p95_ms": 28
+    },
+    {
+      "calls": 155,
+      "http5xx": 0,
+      "kind": "rpc",
+      "lengths": 31,
+      "recorded_bytes": 349,
+      "upstream_p50_ms": 4,
+      "upstream_p95_ms": 18
+    },
+    {
+      "calls": 3,
+      "http5xx": 0,
+      "kind": "storage",
+      "lengths": 3,
+      "recorded_bytes": 975,
+      "upstream_p50_ms": null,
+      "upstream_p95_ms": null
+    }
+  ]
+}

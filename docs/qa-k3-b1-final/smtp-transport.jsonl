@@ -1,0 +1,1 @@
+{"transport": "STARTTLS", "tls": "TLSv1.3", "certificate_verified": true, "port": 587}

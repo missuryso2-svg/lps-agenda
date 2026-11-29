@@ -1,0 +1,1 @@
+{"window_from":"2026-11-29T19:46:20Z","window_to":"2026-11-29T19:48:22Z","metrics":{"quantiles":{"cpuTimeP50":37186,"cpuTimeP99":323442,"memoryUsageBytesP99":71038990,"wallTimeP50":948451,"wallTimeP99":2710419},"sum":{"errors":0,"requests":69}},"errors":[]}

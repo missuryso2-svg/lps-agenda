@@ -190,3 +190,43 @@ Dependem do proprietário a indicação do destino seguro e do executor da cópi
 ### Backup externo em preparação
 
 Google Drive Free é o destino aprovado. Rclone 1.76.0 foi instalado com configuração local protegida e OAuth restrito a drive.file. O procedimento mantém AES-256-GCM e verificação de download. A pasta de produção está restrita ao proprietário. Upload e download cifrados, SHA-256 e repetição passaram em QA. O Windows e 03h BRT foram confirmados, e o Bitwarden Free foi aprovado. A produção aguarda verificação em duas etapas, guarda e recuperação da chave e credenciais de leitura. O agendamento também depende de cliente OAuth durável. A preparação preserva o rollback do Worker e a sessão de 01/12. A validação do Turnstile hospedado continua pendente de vincular o segredo no painel de staging. [Procedimento](backup-and-restore.md#destino-externo-no-google-drive-free)
+
+### Checkpoint de 30/11
+
+PostgreSQL 17.12 disponível no Windows, com SHA-256 e os três executáveis conferidos. O console Google Cloud exigiu verificação em duas etapas para criar o projeto OAuth dedicado. A recuperação da chave pelo Bitwarden ainda requer concluir o fluxo local. A tarefa segue desativada. O formulário do Turnstile existente foi preparado no Auth de staging com o provedor Cloudflare selecionado e sem salvar. Coordenar a chave com a versão do Worker antes de aplicar o formulário. Produção, backup real, restauração e migrations 30–37 ficaram fora da execução.
+
+## Preparação operacional da K3-B.2 e K3-B.3
+
+### Ensaio incremental
+
+Conferidos 37 arquivos de migration e ausência de alterações desde 7b9bb75. A ordem e os prefixos SHA-256 da faixa foram conferidos no checkout Windows:
+
+| Grupo | Versões | Pós-verificação |
+| --- | --- | --- |
+| Acordos, capacidade e preços | 30 20261123120000, 31 20261125005128, 32 20261125085435 | Acordos legados e Pix preservados, capacidade, CAS da logo, preço histórico e autoria |
+| Trial, agenda e mídia | 33 20261126095208, 34 20261127093958, 35 20261127094648 | Gates fechados, concessão única, transições, reserva concorrente e isolamento da foto |
+| Diretório financeiro e MFA | 36 20261127094922, 37 20261128082411 | Paginação por papel, AAL1 negado, AAL2 sintético e revogação |
+
+Antes do replay, confirmar base restaurada com ledger e preservar snapshot offline. No ambiente isolado, computar hash dos arquivos exatos do commit e aplicar os grupos acima em ordem com encerramento em erro e ledger integrado à ferramenta. Comparar contagens, chaves, preços, autoria e dados de reserva antes e após cada grupo. Exercitar sessão via Auth local, RLS com atores de tenants diferentes, finance_capability com e sem MFA e leitura dos mesmos objetos do Storage. Observar locks e falhas e guardar somente medições sanitizadas. O ensaio em cópia real depende do backup manual restaurado. A janela definitiva exige validação dos gestores e autorização explícita.
+
+### Worker e domínio
+
+A configuração candidata está em wrangler.k3-production.jsonc, com nome separado do staging, URL canônica de produção, API do Supabase de produção, limite de CPU de 1.000 ms, Images e Assets, CSP estrita e ingressos desativados. Foi validada localmente por invariantes. Antes de publicar, gerar artefato com as variáveis públicas de produção e validar revisão, ausência de refs de staging e origem esperada. Carregar os secrets de produção no Worker correto por entrada segura. Service role fica só no servidor. Não copiar chaves de staging, habilitar cron, AdSense, trial ou Asaas. Exigir duas versões verificadas para o schema vigente e as mesmas dependências de Auth. O rollback de versão reverte o app, enquanto a recuperação de banco segue seu próprio procedimento.
+
+SMTP direto Resend é a estratégia candidata. Após aprovação, configurar Supabase Auth de produção com TLS, porta 587, credencial restrita ao domínio, templates e limite inicial de quatro envios por hora. Conferir callbacks canônicos e cabeçalhos sem expor mensagens. Os ensaios anteriores de entrega em QA continuam válidos no seu escopo. O hook restritivo de staging fica intacto.
+
+O WAF Free oferece uma regra de rate limiting por IP com expressão por caminho. Priorizar caminhos de autenticação da aplicação, calibrar com QA sob NAT compartilhado e usar as proteções do próprio Supabase Auth para chamadas diretas. Manter limitação de reservas por barbearia e telefone no aplicativo. Revisar alertas de 5xx, 429, 1102, latência, Images e Auth antes da abertura. Logs devem conter somente rota normalizada, contagem, duração e resultado. Preservar a política de contenção existente.
+
+Em leitura DNS de hoje, a delegação respondeu com a.sec.dns.br e b.sec.dns.br. Antes da migração, reconciliar inventário do Registro.br, inclusive DKIM, CNAMEs do Resend, SPF, DMARC, outros TXT/MX, CAA, NS, DS e TTLs. Comparar zona de destino e assinaturas, aprovar estratégia de transição e rollback do DNSSEC separadamente, aguardar a zona ativa e só então ativar o domínio do Worker com certificado válido. Custom Domains criam registros DNS e aguardam autorização específica. Preservar a Vercel e seus aliases. Conferir resolvers validadores, callbacks, proteção das rotas administrativas e gates após cada alteração permitida.
+
+A sessão de 01/12, das 19h às 19h45 BRT, permanece reservada para cadastro individual TOTP dos dois gestores, prova AAL2, recuperação administrativa e leitura audível com dados sintéticos. Preparar a recuperação com a conta de contingência ainda ativa e registrar resultados por papel, sem códigos. A validação efetiva permanece pendente.
+
+[WAF Free](https://developers.cloudflare.com/waf/rate-limiting-rules/) · [Domínio de Worker](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/) · [DNSSEC](https://developers.cloudflare.com/dns/dnssec/) · [SMTP](https://supabase.com/docs/guides/auth/auth-smtp)
+
+### Turnstile alinhado e ativado no staging
+
+Após renovar a sessão Access, a versão 846ebe83 foi promovida a 100% no Worker de staging. A primeira prova de CSP não confirmou a política candidata e acionou a restauração da versão anterior. Nova promoção com janela curta de propagação confirmou CSP estrita e Turnstile em login, cadastro e recuperação. O anônimo foi redirecionado ao Access. Só após essas leituras o segredo do widget existente foi transferido diretamente ao painel do Supabase staging e a configuração salva.
+
+A API Auth retornou 400 captcha_failed em seis casos no projeto de staging, com ausência ou valor inválido de CAPTCHA em login, cadastro e recuperação. Cadastro público fechado, os gates manual e automático desligados e o hook restritivo habilitado foram conferidos por leitura. Nenhum novo widget ou regra ampla de acesso foi criado. O rollback anterior permanece documentado. Para retornar a um Worker sem widget, a configuração Auth precisa ser coordenada, pois o CAPTCHA agora é exigido também pela API direta. A produção permaneceu intacta.
+
+A sonda com Chrome real aguardou o token do widget e terminou por timeout antes de usar uma conta sintética. Login válido, recuperação com desafio válido, expiração e reuso permanecem sem prova hospedada. A leitura posterior confirmou zero contas de QA, ambos os gates fechados e o hook habilitado. O ensaio 30–37 e o backup real continuam pendentes. Nesta continuidade, os 865 testes Vitest em 46 arquivos passaram.

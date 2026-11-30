@@ -3,6 +3,7 @@ $ErrorActionPreference = 'Stop'
 $time = [Diagnostics.Stopwatch]::StartNew()
 $phase = 'preflight'
 $guard = $null
+$originalPath = $env:Path
 $jobEnv = @('LPS_BACKUP_KEY_BASE64','LPS_BACKUP_STORAGE_KEY','LPS_BACKUP_SUPABASE_URL','LPS_BACKUP_DESTINATION_APPROVED','PGHOST','PGPORT','PGUSER','PGDATABASE','PGPASSFILE','PGSSLMODE','PGSSLROOTCERT')
 try {
   $settings = Get-Content -LiteralPath $SettingsPath -Raw | ConvertFrom-Json
@@ -12,6 +13,13 @@ try {
   foreach ($name in 'PGSERVICE','PGSERVICEFILE','PGHOSTADDR','PGOPTIONS','PGPASSWORD','LPS_BACKUP_QA') {
     if (Test-Path ('Env:' + $name)) { throw 'Unexpected ambient database configuration' }
   }
+  $clientDir = (Resolve-Path -LiteralPath $settings.pgClientDir).Path
+  foreach ($client in 'pg_dump','pg_restore','psql') {
+    $binary = Join-Path $clientDir ($client + '.exe')
+    $version = & $binary --version 2>$null
+    if ($LASTEXITCODE -ne 0 -or $version -notmatch '^\w+ \(PostgreSQL\) 17\.') { throw 'PostgreSQL 17 client is required' }
+  }
+  $env:Path = $clientDir + [IO.Path]::PathSeparator + $originalPath
   $env:LPS_BACKUP_KEY_BASE64 = (Import-Clixml -LiteralPath $settings.keyCredential).GetNetworkCredential().Password
   $env:LPS_BACKUP_STORAGE_KEY = (Import-Clixml -LiteralPath $settings.storageCredential).GetNetworkCredential().Password
   $env:LPS_BACKUP_SUPABASE_URL = 'https://nphxqqbiyudoxntfmiur.supabase.co'
@@ -50,5 +58,6 @@ try {
   exit 1
 } finally {
   foreach ($name in $jobEnv) { Remove-Item ('Env:' + $name) -ErrorAction SilentlyContinue }
+  $env:Path = $originalPath
   if ($guard) { $guard.Dispose() }
 }

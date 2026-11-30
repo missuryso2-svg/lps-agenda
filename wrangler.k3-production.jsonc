@@ -24,6 +24,7 @@
     "NEXT_PUBLIC_APP_URL": "https://lpsagenda.com.br",
     "NEXT_PUBLIC_SUPABASE_URL": "https://nphxqqbiyudoxntfmiur.supabase.co",
     "CSP_ENFORCE": "true",
+    "LPS_PUBLIC_INDEXING_ENABLED": "false",
     "MANUAL_TRIAL_ONBOARDING_ENABLED": "false",
     "ADSENSE_ENABLED": "false",
     "LPS_WORKERS_CSP_FINALIZE": "true",

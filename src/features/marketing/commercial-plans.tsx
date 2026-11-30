@@ -34,7 +34,7 @@ export function CommercialContact({
         href={url}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label={label + " pelo WhatsApp (abre em nova aba)"}
+        aria-label={label + " (abre em nova aba)"}
       >
         {label} <ArrowUpRight aria-hidden />
       </a>

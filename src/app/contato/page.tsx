@@ -1,11 +1,17 @@
 import type { Metadata } from "next";
 
 import { LegalPage } from "@/components/marketing/legal-page";
+import { publicMarketingOrigin } from "@/lib/env/server";
 
-export const metadata: Metadata = {
-  title: "Contato",
-  description: "Canais de atendimento e privacidade do LPS Agenda.",
-};
+export function generateMetadata(): Metadata {
+  const index = Boolean(publicMarketingOrigin());
+  return {
+    title: "Contato",
+    description: "Canais de atendimento e privacidade do LPS Agenda.",
+    alternates: { canonical: "/contato" },
+    robots: { index, follow: index },
+  };
+}
 
 export default function ContactPage() {
   return (

@@ -1,0 +1,11 @@
+import type { MetadataRoute } from "next";
+import { publicMarketingOrigin } from "@/lib/env/server";
+
+export const dynamic = "force-dynamic";
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  const origin = publicMarketingOrigin();
+  if (!origin) return [];
+
+  return ["/", "/contato"].map((path) => ({ url: new URL(path, origin).href }));
+}

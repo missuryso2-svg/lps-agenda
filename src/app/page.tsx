@@ -4,11 +4,12 @@ import { SiteFooter } from "@/components/marketing/site-footer";
 import { SiteHeader } from "@/components/marketing/site-header";
 import { automaticTrialAvailable } from "@/features/premium-trial/queries";
 import { LandingPage } from "@/features/marketing/landing-page";
+import { publicMarketingOrigin } from "@/lib/env/server";
 
 const title = "Agenda online e gestão para barbearias";
 const description =
   "Organize horários, profissionais e clientes. Conheça os planos Básico, Profissional e Premium do LPS Agenda e consulte as condições com a LPS Solutions.";
-export const metadata: Metadata = {
+const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: "/" },
@@ -29,6 +30,12 @@ export const metadata: Metadata = {
     ],
   },
 };
+
+export function generateMetadata(): Metadata {
+  return publicMarketingOrigin()
+    ? { ...metadata, robots: { index: true, follow: true } }
+    : metadata;
+}
 
 export default async function HomePage() {
   await connection();

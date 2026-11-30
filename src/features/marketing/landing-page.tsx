@@ -114,7 +114,12 @@ export function LandingPage({ trialAvailable }: { trialAvailable: boolean }) {
           )}
           <div className="j2-actions">
             {trialAvailable ? (
-              <Link href="/cadastro" className="j2-button">{premiumTrialCTA} <ArrowUpRight size={18} aria-hidden /></Link>
+              <>
+                <Link href="/cadastro" className="j2-button">{premiumTrialCTA} <ArrowUpRight size={18} aria-hidden /></Link>
+                <Link href="#planos" className="j2-text-link">
+                  Conhecer os planos <ArrowDownRight size={17} aria-hidden />
+                </Link>
+              </>
             ) : (
               <Link href="#planos" className="j2-button">
                 Conhecer os planos <ArrowDownRight size={18} aria-hidden />
@@ -216,7 +221,7 @@ export function LandingPage({ trialAvailable }: { trialAvailable: boolean }) {
             <p>Converse sobre a equipe, os valores e as condições para começar.</p>
           </div>
           <div className="grid justify-items-start gap-3">
-            <CommercialContact />
+            <CommercialContact label="Falar pelo WhatsApp" />
             <Link className="text-sm underline underline-offset-4" href={support.path}>Suporte e privacidade</Link>
           </div>
         </div>

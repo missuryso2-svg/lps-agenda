@@ -103,6 +103,13 @@ export function isAsaasConfigured(): boolean {
   return asaasEnvSchema.safeParse(readAsaasEnv()).success;
 }
 
+export function publicMarketingOrigin(): string | undefined {
+  const origin = getAppUrl();
+  if (origin === "https://lpsagenda.com.br" && process.env.LPS_PUBLIC_INDEXING_ENABLED === "true") {
+    return origin;
+  }
+}
+
 export function getAppUrl(): string {
   const value = process.env.NEXT_PUBLIC_APP_URL?.trim();
   if (value) {

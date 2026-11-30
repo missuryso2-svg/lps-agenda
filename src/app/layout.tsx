@@ -33,8 +33,8 @@ export const metadata: Metadata = {
       "Agenda online, gestão de profissionais e acompanhamento dos atendimentos da barbearia.",
   },
   robots: {
-    index: true,
-    follow: true,
+    index: false,
+    follow: false,
   },
 };
 

@@ -21,6 +21,7 @@ const inventorySql = `
 const cipherType = "aes-256-gcm";
 const format = "lps-backup-v1";
 let phase = "guardas";
+let diagnostic;
 
 function ensure(condition, reason) {
   if (!condition) throw new Error(reason);
@@ -65,11 +66,30 @@ async function encrypt(dir, name, input) {
 
 async function dump(dir, name, program, args) {
   const [command, params] = pgCommand(program, args);
-  const child = spawn(command, params, { windowsHide: true, env: pgEnv, stdio: ["ignore", "pipe", "ignore"],
+  const child = spawn(command, params, { windowsHide: true, env: pgEnv, stdio: ["ignore", "pipe", "pipe"],
     timeout: 1_800_000 });
+  let stderr = "";
+  child.stderr.setEncoding("utf8").on("data", chunk => {
+    stderr = (stderr + chunk).slice(-8192);
+  });
   const completion = new Promise((resolve, reject) => {
-    child.once("error", reject);
-    child.once("exit", code => code === 0 ? resolve() : reject(new Error("pg export failed")));
+    child.once("error", error => {
+      diagnostic = error.code === "ENOENT" ? "client_not_found" : "client_start_failed";
+      reject(error);
+    });
+    child.once("close", code => {
+      if (code === 0) return resolve();
+      const categories = [
+        ["authentication", /password authentication failed|28P01/i],
+        ["tls", /certificate|SSL error/i],
+        ["permission", /permission denied|must be owner/i],
+        ["statement_timeout", /canceling statement|lock timeout/i],
+        ["connection", /timed out|terminating connection|could not connect|server closed the connection/i],
+        ["version", /server version mismatch|aborting because of server version/i],
+      ];
+      diagnostic = categories.find(([, pattern]) => pattern.test(stderr))?.[0] ?? "client_exit";
+      reject(new Error("pg export failed"));
+    });
   });
   try {
     const [entry] = await Promise.all([encrypt(dir, name, child.stdout), completion]);
@@ -148,16 +168,18 @@ async function backup(destination, recoveryPath) {
   await mkdir(work, { mode: 0o700 });
   phase = "database";
   const before = pgRead(inventorySql);
-  const files = [
-    await dump(work, "database.dump", "pg_dump", ["--format=custom",
+  const files = [];
+  phase = "database_dump";
+  files.push(await dump(work, "database.dump", "pg_dump", ["--format=custom",
       "--exclude-table-data=storage.objects", "--exclude-table-data=storage.prefixes",
       "--exclude-table-data=auth.sessions", "--exclude-table-data=auth.refresh_tokens",
       "--exclude-table-data=auth.mfa_amr_claims", "--exclude-table-data=auth.one_time_tokens",
       "--exclude-table-data=auth.flow_state", "--exclude-table-data=auth.mfa_challenges",
-      "--exclude-table-data=auth.mfa_factors"]),
-    await dump(work, "roles.sql", "pg_dumpall", ["--roles-only", "--no-role-passwords"]),
-    await encrypt(work, "recovery.json", Readable.from([recovery])),
-  ];
+      "--exclude-table-data=auth.mfa_factors"]));
+  phase = "database_roles";
+  files.push(await dump(work, "roles.sql", "pg_dumpall", ["--roles-only", "--no-role-passwords"]));
+  phase = "recovery_metadata";
+  files.push(await encrypt(work, "recovery.json", Readable.from([recovery])));
 
   phase = "storage";
   const objects = JSON.parse(before);
@@ -204,6 +226,6 @@ try {
     throw new Error("unknown backup mode");
   }
 } catch {
-  console.error(JSON.stringify({ status: "failed", phase }));
+  console.error(JSON.stringify({ status: "failed", phase, diagnostic }));
   process.exitCode = 1;
 }

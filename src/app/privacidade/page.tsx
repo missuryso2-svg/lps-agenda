@@ -55,7 +55,7 @@ const sections: LegalSection[] = [
     title: "6. Direitos do titular e exportação",
     paragraphs: [
       "Você pode solicitar confirmação de tratamento, acesso, correção, informações sobre compartilhamento, portabilidade, oposição e exclusão, conforme a legislação. Use o canal abaixo. Podemos verificar a identidade e encaminhar pedidos relativos a tratamentos sob responsabilidade da barbearia.",
-      "Antes do encerramento definitivo, o responsável pela conta pode solicitar exportação assistida. O atendimento informará eventuais impedimentos legais de exclusão ou acesso."
+      "Antes do encerramento definitivo, use o canal de privacidade para apresentar pedidos de acesso ou exportação. O tratamento da solicitação depende da verificação de identidade e dos direitos e deveres aplicáveis."
     ]
   },
   {

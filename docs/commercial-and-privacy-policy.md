@@ -8,7 +8,7 @@
 - O responsável e a rua informados constam da folha de identificação privada do operador. O endereço ainda está incompleto. CNPJ, enquadramento jurídico e identificação contratual definitiva estão em definição. Validar os campos e obter autorização expressa para divulgação do endereço antes da publicação.
 - A [configuração de atendimento](../src/lib/support.ts) contém o WhatsApp comercial e a caixa autorizada para suporte e privacidade. A [página de contato](../src/app/contato/page.tsx), o rodapé, a landing, o menu de conta, as configurações e os documentos usam a mesma referência. Mensagens por WhatsApp têm texto público sugerido e dependem da ação do usuário. Nenhuma mensagem foi enviada no teste de links.
 - O horário proposto é de segunda a sexta das 8h às 18h e sábado das 8h às 12h, no horário de Brasília. Domingos e feriados ficam fora do atendimento regular. Primeira resposta em até um dia útil. Confirmar equipe e horário antes de oferecer esse prazo.
-- O remetente transacional é LPS Agenda, `contato@mail.lpsagenda.com.br`. A caixa de atendimento é o Reply-To pretendido, com recebimento no Resend desativado.
+- O remetente transacional é LPS Agenda, `contato@mail.lpsagenda.com.br`. Os templates indicam a caixa oficial e o WhatsApp, e avisam que o remetente não recebe respostas. O recebimento no Resend permanece desativado. A estratégia preferencial é SMTP direto após homologação hospedada.
 
 ## Condições comerciais propostas
 
@@ -19,7 +19,7 @@
 | Cancelamento e reativação | Cancelamento sem multa de fidelidade. Em regra, preservar acesso até o vencimento pago. A reativação depende de nova contratação. |
 | Reembolso | Integral para direito de arrependimento quando aplicável e restituição de cobranças indevidas ou duplicadas. Outros pedidos seguem o contrato e os direitos legais aplicáveis. |
 | Expiração | Bloqueia novas reservas online. Preserva as reservas existentes e o acesso ao histórico conforme permissões e retenção. Encerramento definitivo e exclusão de conta têm fluxo distinto. |
-| Exportação | Receber pedidos antes do encerramento definitivo, verificar a identidade e escopo do solicitante, exportar por canal seguro e proteger dados de terceiros. Definir formato, prazo e responsável antes do lançamento. |
+| Exportação | O canal de suporte recebe solicitações de acesso ou exportação, sujeitas a verificação de identidade e escopo. O fluxo de exportação, o canal seguro de entrega, os prazos e o responsável ainda precisam ser definidos. |
 
 [Minuta de Termos](../src/app/termos/page.tsx) · [Código de Defesa do Consumidor](https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm)
 

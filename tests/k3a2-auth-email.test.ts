@@ -1,6 +1,7 @@
 import { createHmac } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { describe, expect, it, vi } from "vitest";
+import { supportEmailUrl, supportWhatsAppUrl } from "@/lib/support";
 import { createEmailHandler, resendSender } from "../ops/staging-k2/supabase/functions/k3a2-auth-email/handler.mjs";
 
 const key = Buffer.alloc(32, 37);
@@ -145,4 +146,10 @@ describe("staging Auth email hook", () => {
     expect(options?.headers).toMatchObject({ "Idempotency-Key": "lps-staging-auth/" + fingerprint });
     expect(JSON.parse(String(options?.body))).toMatchObject({ from: "LPS Agenda <contato@mail.lpsagenda.com.br>", to: [recipient] });
   });
+});
+
+it.each(Object.entries(templates))("inclui atendimento e deixa claro que o remetente não recebe respostas em %s", (_flow, html) => {
+  expect(html).toContain('href="' + supportEmailUrl + '"');
+  expect(html).toContain('href="' + supportWhatsAppUrl + '"');
+  expect(html).toContain("não recebe respostas");
 });

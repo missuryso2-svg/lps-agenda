@@ -52,7 +52,7 @@ const sections: LegalSection[] = [
     title: "6. Expiração e encerramento definitivo",
     paragraphs: [
       "A expiração da cobertura bloqueia novas reservas online. Agendamentos existentes e histórico permanecem acessíveis conforme permissões e prazos de retenção. O encerramento definitivo da conta segue um procedimento separado.",
-      "Antes do encerramento definitivo, o responsável pode solicitar a exportação dos dados a que tem acesso. A entrega depende de verificação de identidade e deve proteger dados de terceiros."
+      "Antes do encerramento definitivo, o responsável pode apresentar ao suporte um pedido de acesso ou exportação. A solicitação é avaliada conforme o escopo, a identidade do solicitante e os direitos de terceiros."
     ]
   },
   {

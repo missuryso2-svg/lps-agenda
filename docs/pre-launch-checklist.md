@@ -49,3 +49,5 @@ O rollback do Worker passou em staging protegido no schema 37, em 29,356 s para 
 SMTP direto continua preferencial e condicionado à validação hospedada. Os templates indicam a caixa oficial, o WhatsApp e a ausência de recebimento no remetente. A prova externa anterior não foi repetida. Os cabeçalhos da confirmação continuam pendentes.
 
 O widget Turnstile gratuito foi criado e carregou em login, cadastro e recuperação de senha no staging protegido com CSP estrita. A versão estável foi restaurada após a sonda. A validação Auth com a chave real, replay, expiração e indisponibilidade do Siteverify continua como bloqueio. Cadastro e gates seguem fechados. [Relatório](production-infrastructure-k3-b1-final.md#turnstile-no-hostname-protegido)
+
+Google Drive Free foi definido como destino do backup externo cifrado. A rotina diária e a remoção automática seguem desativadas. A K3-B.2 aguarda backup real restaurado, ensaio incremental isolado, validação dos gestores e autorização. [Procedimento](backup-and-restore.md#destino-externo-no-google-drive-free)

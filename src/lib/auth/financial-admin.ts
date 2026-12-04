@@ -15,12 +15,22 @@ export const financialSession = cache(async () => {
   if (!user) return { status: "anonymous" } as const;
   const role = await db.rpc("finance_capability");
   if (role.error?.code === "42501") return { status: "denied" } as const;
-  if (role.error?.code === "LP037") return { status: "mfa_required", db } as const;
+  if (role.error?.code === "LP037") return { status: "mfa_required", db, user } as const;
   if (role.error || (role.data !== "manager" && role.data !== "operator")) {
     throw new Error("Serviço financeiro indisponível.");
   }
   return { status: "authorized", db, user, level: role.data } as const;
 });
+
+export function canEnrollFinancialTotp(session: Awaited<ReturnType<typeof financialSession>>) {
+  const manager = process.env.LPS_FINANCIAL_TOTP_ENROLLMENT_USER_ID;
+  return Boolean(
+    manager &&
+      (session.status === "mfa_required" ||
+        (session.status === "authorized" && session.level === "manager")) &&
+      session.user.id === manager,
+  );
+}
 
 export async function requireFinancialAdmin(manager = false) {
   const session = await financialSession();

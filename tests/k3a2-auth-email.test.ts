@@ -158,6 +158,6 @@ it.each(Object.entries(templates))("inclui atendimento e deixa claro que o remet
 it.each(Object.entries(templates))("exibe a logo estática com fallback de texto e mantém o link do Auth em %s", (_flow, html) => {
   expect(html.match(/<img\b/g)).toHaveLength(1);
   expect(html).toContain('<td align="center" bgcolor="#000000"');
-  expect(html).toContain('src="https://lpsagenda.com.br/brand/lps-email-v1.png" width="108" height="42" alt="LPS Agenda"');
+  expect(html).toContain('src="https://lps-agenda-brand.lpsagenda-qa.workers.dev/lps-email-v1.png" width="108" height="42" alt="LPS Agenda"');
   expect(html.match(/href="\{\{ \.ConfirmationURL \}\}"/g)).toHaveLength(1);
 });

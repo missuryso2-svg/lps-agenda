@@ -46,8 +46,7 @@ export function CommercialPlans({ trialAvailable = false }: { trialAvailable?: b
   return (
     <>
       <p className="lp-body">
-        Escolha pelo tamanho da equipe. A LPS Solutions negocia a mensalidade e
-        as condições diretamente com sua barbearia.
+        Compare os planos pelo tamanho da equipe. Durante a abertura gratuita, os novos planos pagos ficam indisponíveis.
       </p>
       <p className="lp-trial mt-3 text-sm">
         {trialAvailable ? (

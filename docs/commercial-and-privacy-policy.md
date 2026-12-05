@@ -31,7 +31,7 @@ O plano inicial usa Pix com conferência manual, ativação e renovação pela a
 
 O responsável informou que pretende operar inicialmente sem emitir notas fiscais. A intenção fica registrada como pendência de regularização. A aplicação não oferece emissão fiscal, integração com a SEFAZ ou integração contábil. A obrigação de emitir documento fiscal e o enquadramento tributário continuam sem confirmação e precisam ser resolvidos antes de aceitar cobranças reais.
 
-Enquanto isso, um piloto gratuito de três a cinco barbearias pode ser considerado com autorização específica, sem pagamento, com convites individuais e cadastro geral fechado. Antes de receber dados reais, precisam estar disponíveis a identificação do responsável pelo tratamento conforme aplicável, a informação de privacidade, os canais de atendimento e o procedimento para incidentes e direitos dos titulares.
+O proprietário autorizou a abertura gratuita com cadastro geral, sem convites, sem limite comercial de participantes e sem cobranças, depois de atendidas as condições essenciais. Antes de receber dados reais, precisam estar disponíveis a identificação do controlador, as informações de privacidade e os canais de atendimento. É preciso documentar também o mecanismo aplicável às transferências internacionais desse fluxo.
 
 ## Condições para contratação e recebimento
 
@@ -66,6 +66,12 @@ A operação do LPS Agenda responde como controladora pelas finalidades de conta
 Inventariar países e regiões efetivas de processamento, acesso por suporte, suboperadores e transferências subsequentes. Revisar contratos, mecanismo de transferência internacional aplicável e redação pública antes do lançamento. Em incidente, conter, preservar evidências com acesso restrito, avaliar exposição e risco, avisar a barbearia quando ela for controladora e observar comunicações legalmente aplicáveis a titulares e ANPD. Definir responsáveis e prazos no roteiro de incidentes. A minuta aguarda revisão jurídica.
 
 [Minuta de Privacidade](../src/app/privacidade/page.tsx) · [LGPD](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm) · [ANPD sobre transferência internacional](https://www.gov.br/anpd/pt-br/assuntos/assuntos-internacionais/transferencia-internacional-de-dados)
+
+### Pendências para receber dados reais
+
+O aviso público ainda aguarda autorização específica para identificar nominalmente o responsável pessoa física informado. O artigo 9º da LGPD inclui a identificação e o contato do controlador entre as informações a disponibilizar ao titular. Os canais de atendimento já confirmados foram mantidos. CPF, documentos pessoais e endereço residencial ficam fora das páginas públicas. [LGPD, artigo 9º](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709compilado.htm)
+
+O Resend declara armazenar conteúdo de e-mails e registros de entrega nos Estados Unidos, inclusive quando o domínio usa região de envio diferente. O fornecedor informa que seu DPA incorpora as cláusulas europeias e que não adota as cláusulas-padrão da ANPD. A ANPD lista a União Europeia na decisão de adequação consultada, e as cláusulas europeias do fornecedor não demonstram por si sós o mecanismo brasileiro. O fluxo usa também Supabase e Cloudflare, cujos DPAs públicos foram consultados. A documentação disponível ainda não demonstra o mecanismo aplicável aos fluxos reais do lançamento. A aprovação técnica de SMTP, Auth e agenda é independente dessa pendência. [Resend](https://resend.com/security/gdpr/) · [ANPD](https://www.gov.br/anpd/pt-br/assuntos/assuntos-internacionais/transferencia-internacional-de-dados) · [Supabase](https://supabase.com/legal/customer-resources/data-processing-addendum) · [Cloudflare](https://www.cloudflare.com/trust-hub/brazil-lgpd/)
 
 ## Retenção proposta
 

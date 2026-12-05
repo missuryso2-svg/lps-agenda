@@ -79,3 +79,7 @@ Os testes do adaptador de navegador usam um DOM simulado; **não** comprovam int
 - [ ] Só então configurar origem e revisão hash exatas e, como última etapa operacional, considerar `ADSENSE_ENABLED=true` em produção.
 
 Até o checklist ser aprovado, anúncios reais permanecem desligados. Esta entrega não executa deploy, não publica `ads.txt`, não configura conta Google e não habilita monetização.
+
+## Verificação da conta em 5 de dezembro de 2026
+
+O Search Console confirmou a propriedade do domínio `lpsagenda.com.br`. A sessão Google disponível exibiu ausência de conta AdSense. Portanto, ainda faltam o publisher ID e a revisão do domínio. A integração existente permanece desligada e nenhum anúncio ou `ads.txt` foi publicado. A candidatura, quando houver conta, prioriza páginas editoriais públicas com conteúdo próprio. Uma página cujo valor é apenas preencher a reserva, escolher um horário ou confirmar uma etapa fica fora do inventário. O mecanismo de consentimento aplicável, o aviso de publicidade, a CSP, a versão móvel e o impacto de desempenho devem ser conferidos com antecedência. [Vinculação do site](https://support.google.com/adsense/answer/7584263) · [Políticas de conteúdo](https://support.google.com/publisherpolicies/answer/11112688)

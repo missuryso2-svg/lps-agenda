@@ -19,7 +19,7 @@ export default function ContactPage() {
       eyebrow="Atendimento"
       draft={false}
       title="Contato"
-      intro="Fale com a equipe do LPS Agenda sobre suporte, contratação ou privacidade."
+      intro="Fale com a equipe do LPS Agenda sobre o uso da plataforma ou sobre privacidade."
       updatedAt="29 de novembro de 2026"
       sections={[
         {

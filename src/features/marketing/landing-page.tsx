@@ -37,7 +37,7 @@ const resources = [
 const faq = [
   [
     "Como contratar o LPS Agenda?",
-    "Escolha o plano pelo número de profissionais e solicite uma proposta pelo canal comercial, quando disponível. A LPS Solutions combina as condições com você e registra o acordo.",
+    "Comece pelo teste gratuito quando disponível. A contratação de novos planos pagos aguarda a regularização das condições comerciais.",
   ],
   [
     "Como funcionam os planos e os valores?",
@@ -45,9 +45,13 @@ const faq = [
   ],
   [
     "Como funciona o pagamento por Pix?",
-    "Após o acordo, a equipe financeira registra a mensalidade e orienta o pagamento. Um operador autorizado confere o crédito e confirma a parcela.",
+    "Durante o teste gratuito não há pagamento. Os contratos existentes seguem a forma de pagamento já combinada.",
   ],
   ["Existe teste gratuito?", ""],
+  [
+    "O que acontece quando o teste termina?",
+    "Novas reservas online ficam pausadas. As reservas existentes e o histórico continuam disponíveis conforme as permissões da conta. Você não recebe cobrança automática.",
+  ],
   [
     "Posso mudar de plano?",
     "Converse com a LPS Solutions para avaliar o novo limite e as condições. A mudança depende de revisão do acordo.",

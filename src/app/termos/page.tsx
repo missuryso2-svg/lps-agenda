@@ -13,7 +13,7 @@ const sections: LegalSection[] = [
     id: "sobre",
     title: "1. Sobre o LPS Agenda",
     paragraphs: [
-      "A plataforma reúne agenda, equipe, serviços, clientes e acompanhamento de atendimentos. A identificação jurídica completa da operação será incluída na versão comercial aprovada."
+      "O LPS Agenda reúne agenda, equipe, serviços, clientes e acompanhamento de atendimentos. A oferta inicial é de uso gratuito por tempo limitado, nas condições abaixo."
     ]
   },
   {
@@ -36,7 +36,7 @@ const sections: LegalSection[] = [
     title: "4. Período gratuito e contratação",
     paragraphs: [
       "Quando liberada, a oferta prevê sete dias grátis no plano Premium para a primeira barbearia elegível, uma vez, com até dez profissionais ativos. Não há exigência de cartão, cobrança ou conversão automática.",
-      "A contratação depende de aceitação expressa do cliente. Plano, valor, período e vencimento são informados na proposta. O pagamento por Pix é conferido manualmente antes de a cobertura ser confirmada. Contratos legados seguem suas condições aplicáveis."
+      "A contratação de novos planos pagos fica indisponível até a regularização das condições comerciais. Ao fim do teste, não há conversão ou cobrança automática. Os contratos anteriores mantêm as condições já acordadas."
     ]
   },
   {
@@ -76,8 +76,8 @@ export default function TermsPage() {
     <LegalPage
       eyebrow="Legal"
       title="Termos de uso"
-      intro="Condições propostas para o uso do LPS Agenda, plataforma de agenda e gestão para barbearias."
-      updatedAt="4 de dezembro de 2026"
+      intro="Condições de uso para o período gratuito do LPS Agenda."
+      updatedAt="5 de dezembro de 2026"
       sections={sections}
     />
   );

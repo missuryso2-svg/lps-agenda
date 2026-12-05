@@ -5,12 +5,17 @@ begin;
 select gen_random_uuid() as owner_id, gen_random_uuid() as staff_id,
   gen_random_uuid() as prior_id, gen_random_uuid() as waiting_id,
   gen_random_uuid() as finance_id, gen_random_uuid() as delete_id,
-  gen_random_uuid() as op, gen_random_uuid() as invoice_op, gen_random_uuid() as pix_op \gset
+  gen_random_uuid() as op, gen_random_uuid() as invoice_op, gen_random_uuid() as pix_op,
+  gen_random_uuid() as finance_factor, gen_random_uuid() as finance_session \gset
 insert into auth.users(id,email_confirmed_at)
 values (:'owner_id',now()), (:'staff_id',now()), (:'prior_id',now()),
   (:'waiting_id',null), (:'finance_id',now()), (:'delete_id',now());
 insert into private.financial_operators(user_id,level,infrastructure_identity,grant_reason)
 values(:'finance_id','operator',session_user,'Synthetic trial regression');
+insert into auth.mfa_factors(id,user_id,created_at,updated_at,factor_type,status)
+values(:'finance_factor',:'finance_id',now(),now(),'totp','verified');
+insert into auth.sessions(id,user_id,aal,factor_id) values(:'finance_session',:'finance_id','aal2',:'finance_factor');
+select jsonb_build_object('sub',:'finance_id','role','authenticated','aal','aal2','session_id',:'finance_session') as finance_claims \gset
 select pg_temp.verify('automatic switch starts disabled', not public.automatic_premium_trial_available());
 select set_config('request.jwt.claims',jsonb_build_object('sub',:'prior_id','role','authenticated')::text,true) as claims \gset
 select public.create_barbershop('QA histórico','qa-auto-history') as prior_shop \gset
@@ -96,7 +101,7 @@ select to_jsonb(pg_temp.terms()) || jsonb_build_object(
 
 set local session authorization authenticator;
 set local role authenticated;
-select set_config('request.jwt.claims',jsonb_build_object('sub',:'finance_id','role','authenticated')::text,true) as claims \gset
+select set_config('request.jwt.claims',:'finance_claims',true) as claims \gset
 select pg_temp.verify('operator sees automatic Premium in existing directory',
   (select d->>'automatic_trial_state'='running' and d->>'automatic_trial_plan'='Premium'
     and (d->>'automatic_trial_days')::int=7 from public.finance_directory(:'shop') d));
@@ -114,7 +119,7 @@ update public.barbers set is_active=false where barbershop_id=:'shop' and name<>
 
 set local session authorization authenticator;
 set local role authenticated;
-select set_config('request.jwt.claims',jsonb_build_object('sub',:'finance_id','role','authenticated')::text,true) as claims \gset
+select set_config('request.jwt.claims',:'finance_claims',true) as claims \gset
 select public.finance_agreement(:'op',:'shop',:'terms','QA early','QA approved') as agreement \gset
 select pg_temp.verify('early conversion is pending and operation is idempotent',
   :'agreement'::jsonb->>'state'='pending'
@@ -127,7 +132,7 @@ select pg_temp.verify('pending conversion ends free booking without writing a pa
 select :'agreement'::jsonb->>'contract' as contract, :'terms'::jsonb->>'first_month' as month \gset
 set local session authorization authenticator;
 set local role authenticated;
-select set_config('request.jwt.claims',jsonb_build_object('sub',:'finance_id','role','authenticated')::text,true) as claims \gset
+select set_config('request.jwt.claims',:'finance_claims',true) as claims \gset
 select public.finance_invoice(:'invoice_op',:'shop',:'contract',:'month')->>'invoice' as invoice \gset
 select public.finance_confirm_pix(:'pix_op',:'shop',:'contract',:'invoice',4321,clock_timestamp(),true,'qa-automatic-premium-trial');
 select pg_temp.verify('directory classifies only verified Pix as conversion',

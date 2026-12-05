@@ -174,7 +174,7 @@ async function changeLogo(request: Request, remove: boolean): Promise<Response> 
 
     replacement = `${shopId}/${randomUUID()}.webp`;
     if (!publicBarbershopLogoUrl(shopId, replacement)) {
-      return fail("A URL pública do Storage não está configurada neste ambiente.", 503);
+      return fail("Não foi possível salvar a logo agora. Tente novamente em instantes.", 503);
     }
     const storage = createAdminClient().storage.from(BARBERSHOP_LOGO_BUCKET);
     const uploaded = await storage.upload(replacement, image, {

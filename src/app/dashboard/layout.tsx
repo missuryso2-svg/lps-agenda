@@ -34,10 +34,7 @@ export default async function DashboardLayout({
 }) {
   if (!getSupabasePublicEnv()) {
     return (
-      <ConfigRequiredPage
-        title="Conecte o Supabase para abrir o painel"
-        description="O painel consulta sessão, barbearias e dados operacionais no Supabase. Sem um projeto configurado, esta área permanece bloqueada com segurança."
-      />
+      <ConfigRequiredPage />
     );
   }
 

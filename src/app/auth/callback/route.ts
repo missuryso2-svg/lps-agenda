@@ -41,7 +41,7 @@ export async function GET(request: NextRequest) {
   if (!getSupabasePublicEnv()) {
     return loginError(
       request,
-      "Supabase não configurado neste ambiente. Consulte o README para configurar as variáveis.",
+      "Não foi possível concluir a confirmação agora. Tente novamente em instantes.",
     );
   }
 

@@ -327,8 +327,8 @@ export function BillingManager({
                   </p>
                   <p className="mt-1 text-[11px] leading-relaxed text-muted-foreground">
                     {subscription.trialEndsAt
-                      ? "O teste gratuito terminou. A primeira cobrança está sendo preparada no Asaas e o plano será ativado após a confirmação do pagamento por webhook."
-                      : "A assinatura permanece pendente até o Asaas confirmar o pagamento por webhook. Nenhum evento de criação de assinatura ativa o plano."}
+                      ? "O teste gratuito terminou. O plano será ativado assim que o primeiro pagamento for confirmado."
+                      : "O plano será ativado após a confirmação do primeiro pagamento."}
                   </p>
                 </div>
                 {canManage && asaasConfigured && resumablePlan ? (
@@ -352,13 +352,13 @@ export function BillingManager({
                 title={
                   changeBlocked
                     ? "Alteração de plano temporariamente bloqueada"
-                    : "Confirmação de limpeza remota pendente"
+                    : "Verificação de cobrança pendente"
                 }
                 tone="warning"
               >
                 {changeBlocked
                   ? "Outra operação de cobrança está em andamento. Aguarde a conclusão antes de trocar de plano."
-                  : "A fila de compensação será validada no servidor antes de qualquer troca. Uma limpeza realmente aberta bloqueia a alteração; um sinal desatualizado não impede a retomada."}
+                  : "Se houver uma cobrança pendente, será preciso resolvê-la antes de trocar de plano."}
               </NoticeCard>
             ) : null}
           </div>
@@ -372,7 +372,7 @@ export function BillingManager({
               Troca de plano da assinatura legada
             </h3>
             <p className="mt-1 text-xs text-muted-foreground">
-              Valores de catálogo aplicáveis à troca deste contrato Asaas.
+              Valores disponíveis para a troca do seu plano.
             </p>
           </div>
         </div>
@@ -394,8 +394,8 @@ export function BillingManager({
         ) : (
           <DashboardEmpty
             icon={FileClock}
-            title="Nenhum plano configurado"
-            description="O catálogo de planos está vazio. A contratação fica bloqueada até a plataforma definir preço, ciclo, recursos e limites de um plano."
+            title="Nenhum plano disponível"
+            description="Entre em contato com o atendimento para consultar as opções de contratação."
           />
         )}
       </div>

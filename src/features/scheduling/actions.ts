@@ -36,7 +36,7 @@ import {
 import type { Database } from "@/types/database";
 
 const configMissing =
-  "Supabase não configurado neste ambiente. Preencha o .env e reinicie o servidor.";
+  "Esta operação está temporariamente indisponível. Tente novamente em instantes.";
 
 const genericError =
   "Não foi possível concluir a operação agora. Tente novamente.";

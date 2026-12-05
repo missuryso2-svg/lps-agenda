@@ -14,7 +14,7 @@ import { manualTrialOnboardingEnabled } from "@/lib/env/server";
 
 export const metadata: Metadata = {
   title: "Configure sua barbearia",
-  description: "Crie a barbearia e o vínculo de proprietário no LPS Agenda.",
+  description: "Configure sua primeira barbearia no LPS Agenda.",
 };
 
 export const dynamic = "force-dynamic";
@@ -24,7 +24,7 @@ export default async function OnboardingPage() {
     return (
       <AccountShell>
         <AccountHeading title="Configuração indisponível.">
-          Conecte o Supabase para criar sua barbearia neste ambiente.
+          Não foi possível abrir a configuração da sua barbearia.
         </AccountHeading>
         <ConfigAlert />
         <div className="account-alternatives">

@@ -60,8 +60,7 @@ export function BookingAccessNotice({
         title="Não foi possível verificar novos agendamentos"
         tone="warning"
       >
-        A autorização será confirmada no servidor antes de gravar qualquer
-        reserva. Atualize a página ou tente novamente em instantes.
+        Atualize a página ou tente novamente em instantes.
         {canManageBilling ? (
           <span className="ml-1">
             <Link href="/dashboard/plano" className="underline underline-offset-2">
@@ -116,11 +115,11 @@ export function BookingAccessNotice({
       }
       tone="warning"
     >
-      {access.manual && access.reason !== "past_due"
-        ? "A assinatura não tem cobertura vigente. As reservas anteriores continuam disponíveis."
-        : canManageBilling
-        ? "O período de tolerância do pagamento terminou. Os dados e agendamentos existentes continuam disponíveis; regularize a assinatura para liberar novas reservas."
-        : "Os dados existentes continuam disponíveis. Entre em contato com o proprietário da barbearia para liberar novas reservas."}
+      {canManageBilling
+        ? access.reason === "past_due" || !access.manual
+          ? "Regularize o pagamento para voltar a receber agendamentos. As reservas anteriores continuam disponíveis."
+          : "Consulte seu plano e assinatura para voltar a receber agendamentos. As reservas anteriores continuam disponíveis."
+        : "As reservas anteriores continuam disponíveis. Procure o proprietário da barbearia para saber quando os novos agendamentos serão liberados."}
       {canManageBilling ? (
         <span className="ml-1">
           <Link href="/dashboard/plano" className="underline underline-offset-2">

@@ -29,7 +29,7 @@ const sections: LegalSection[] = [
     id: "fornecedores",
     title: "3. Fornecedores e transferências",
     paragraphs: [
-      "Cloudflare opera a infraestrutura de entrega e proteção. O Supabase fornece banco de dados, autenticação e armazenamento. O Resend envia e-mails transacionais. Conversas iniciadas pelo WhatsApp ou pelo e-mail de suporte envolvem os respectivos provedores. Contratos legados podem envolver Asaas para cobrança e conciliação. A Vercel permanece como infraestrutura legada de contingência, sujeita a homologação.",
+      "A Cloudflare ajuda a disponibilizar e proteger o site. O Supabase mantém os dados e as contas do LPS Agenda. O Resend envia mensagens de cadastro e recuperação de senha. O WhatsApp e o provedor de e-mail participam das conversas iniciadas nesses canais. Contratos anteriores podem envolver o Asaas para cobrança e confirmação de pagamentos. A Vercel é mantida como opção de contingência.",
       "Parte do processamento pode ocorrer fora do Brasil. Antes da publicação comercial, devem ser confirmados os países, os operadores e suboperadores, os contratos e os mecanismos de transferência aplicáveis."
     ]
   },

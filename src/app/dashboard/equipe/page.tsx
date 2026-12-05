@@ -153,7 +153,7 @@ export default async function TeamPage() {
             title="Convite de equipe"
             description="O convite por e-mail ainda não está conectado."
             steps={[
-              { title: "Convite seguro", description: "Token com expiração e vínculo com a barbearia." },
+              { title: "Convite seguro", description: "O convite tem prazo de validade e só dá acesso a esta barbearia." },
               { title: "Papel da equipe", description: "O convite prevê vínculo de equipe. Promoção a proprietário é restrita." },
               { title: "Aceite e auditoria", description: "O aceite prevê registro do vínculo e trilha de auditoria." },
             ]}

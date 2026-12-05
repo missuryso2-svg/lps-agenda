@@ -145,8 +145,7 @@ export function SlotPicker({
             })}
           </div>
           <p className="text-[10px] text-muted-foreground">
-            Horários no fuso {timeZone}. A disponibilidade é recalculada pelo
-            servidor no momento de salvar.
+            Horários no fuso {timeZone}.
           </p>
         </>
       ) : (

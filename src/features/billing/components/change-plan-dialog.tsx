@@ -70,8 +70,8 @@ export function ChangePlanDialog({
           </p>
           <p className="mt-1 text-[11px] text-muted-foreground">
             {trialing
-              ? "Nenhuma chamada ao Asaas é feita durante o teste gratuito."
-              : "A mudança é enviada ao Asaas antes de ser refletida no banco."}
+              ? "A mudança não gera cobrança durante o teste gratuito."
+              : "O novo plano aparecerá aqui após a confirmação da alteração."}
           </p>
         </div>
 

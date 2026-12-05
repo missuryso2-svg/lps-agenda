@@ -304,7 +304,7 @@ export function CustomersManager({
               search
                 ? "Tente outro nome, telefone ou e-mail. A busca considera apenas os clientes da barbearia ativa."
                 : status === "archived"
-                  ? "Clientes arquivados continuam no banco para preservar o histórico e podem ser reativados a qualquer momento."
+                  ? "O histórico dos clientes arquivados é preservado. Você pode reativá-los a qualquer momento."
                   : "Cadastre o primeiro cliente para manter os contatos organizados e preparar os próximos agendamentos."
             }
             action={

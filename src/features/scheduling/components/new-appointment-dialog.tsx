@@ -262,9 +262,7 @@ export function NewAppointmentDialog({
         <DialogHeader>
           <DialogTitle>Agendar cliente presencial</DialogTitle>
           <DialogDescription>
-            Cliente, serviço e profissional são validados na barbearia ativa. A
-            disponibilidade é calculada no servidor e confirmada novamente ao
-            salvar.
+            Escolha o cliente, o serviço e o horário para realizar o agendamento.
           </DialogDescription>
         </DialogHeader>
 

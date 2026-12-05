@@ -27,7 +27,7 @@ import { validatedCaptchaToken } from "./turnstile-server";
 const captchaRequired = "Conclua a verificação de segurança e tente novamente.";
 
 const configMissing =
-  "Supabase não configurado neste ambiente. Preencha o .env com as variáveis públicas e reinicie o servidor.";
+  "Esta operação está temporariamente indisponível. Tente novamente em instantes.";
 
 export async function signInAction(
   values: unknown,

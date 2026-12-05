@@ -29,7 +29,7 @@ import {
 } from "@/lib/validation/barbershop";
 
 const configMissing =
-  "Supabase não configurado neste ambiente. Preencha o .env e reinicie o servidor.";
+  "Esta operação está temporariamente indisponível. Tente novamente em instantes.";
 
 function activeShopCookie(barbershopId: string) {
   return {

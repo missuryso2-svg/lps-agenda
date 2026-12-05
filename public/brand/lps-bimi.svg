@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.2" baseProfile="tiny-ps" width="1280" height="1280" viewBox="0 0 1280 1280">
+  <title>LPS Agenda</title>
+  <rect width="1280" height="1280" fill="#000000"/>
+  <g transform="translate(13 13)">
+    <rect x="205" y="464" width="844" height="325" rx="77" fill="#FFDA00"/>
+    <path d="M278 518h69v140c0 14 10 24 24 24h111v55H351c-41 0-73-33-73-75z" fill="#000000"/>
+    <path d="M500 517h160c42 0 74 30 74 72 0 40-32 71-74 71h-71c-13 0-23 9-23 22v55h-63v-56c0-42 32-73 75-73h70c12 0 20-8 20-19 0-10-8-18-20-18H500z" fill="#000000"/>
+    <path d="M819 517h156v54H826c-9 0-14 5-14 12 0 6 5 11 14 13l80 13c45 7 72 31 72 65 0 39-29 63-72 63H746v-56h151c8 0 13-4 13-10 0-5-5-8-13-10l-79-13c-46-8-73-29-73-65 0-37 31-66 74-66z" fill="#000000"/>
+  </g>
+</svg>

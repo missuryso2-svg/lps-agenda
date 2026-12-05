@@ -1,11 +1,11 @@
 # Política comercial e de privacidade · rascunho
 
-4 de dezembro de 2026 · Brasil
+5 de dezembro de 2026 · Brasil
 
 ## Identificação e canais
 
 - Nome comercial **LPS Agenda**, site **lpsagenda.com.br** e idioma português do Brasil.
-- O responsável e a rua informados constam da folha de identificação privada do operador. O endereço ainda está incompleto. CNPJ, enquadramento jurídico e identificação contratual definitiva estão em definição. Validar os campos e obter autorização expressa para divulgação do endereço antes da publicação.
+- O responsável informou operação sediada em Salvador, Bahia, sem CNPJ, razão social registrada, endereço comercial próprio ou assessoria jurídica e contábil. As minutas ainda não passaram por revisão profissional. A marca LPS Agenda está autorizada para uso público. A identificação civil e o endereço de referência ficam reservados até definir a identificação pública exigida e aprovar sua publicação.
 - O proprietário confirmou o WhatsApp comercial, a caixa monitorada e a página de contato para suporte, atendimento comercial, cancelamento, reembolso e direitos dos titulares. O site usa a configuração central de atendimento. [Configuração de atendimento](../src/lib/support.ts) · [Página de contato](../src/app/contato/page.tsx)
 - O horário proposto é de segunda a sexta das 8h às 18h e sábado das 8h às 12h, no horário de Brasília. Domingos e feriados ficam fora do atendimento regular. Primeira resposta em até um dia útil. Confirmar equipe e horário antes de oferecer esse prazo.
 - O remetente transacional é LPS Agenda, `contato@mail.lpsagenda.com.br`. Os templates indicam a caixa oficial e o WhatsApp, e avisam que o remetente não recebe respostas. O recebimento no Resend permanece desativado. A estratégia preferencial é SMTP direto após homologação hospedada.
@@ -24,6 +24,14 @@ O proprietário aprovou as diretrizes abaixo em 4 de dezembro de 2026. A redaç�
 | Exportação | O canal de suporte recebe solicitações de acesso ou exportação, sujeitas a verificação de identidade e escopo. O fluxo de exportação, o canal seguro de entrega, os prazos e o responsável ainda precisam ser definidos. |
 
 [Minuta de Termos](../src/app/termos/page.tsx) · [Código de Defesa do Consumidor](https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm)
+
+## Condições para contratação e recebimento
+
+A oferta recorrente de acesso a um SaaS tem elementos de atividade econômica organizada. Os arts. 966 e 967 do Código Civil vinculam esse enquadramento à atividade efetiva e exigem registro antes do início quando caracterizada atividade empresária. A condição de pessoa física ou o uso de Pix manual não resolve o enquadramento. Salvador prevê inscrição de pessoa física no Cadastro Geral de Atividades como autônomo e documenta a emissão de NFS-e e nota avulsa em hipóteses distintas. Essa via pode ser aplicável à prestação pessoal de serviços que se enquadre na hipótese municipal. Os documentos consultados não confirmam a autorização para usar esse caminho no licenciamento recorrente do LPS Agenda. O item 1.05 da lista da LC 116 inclui licenciamento ou cessão de direito de uso de software. Antes de contratar ou cobrar, confirmar a classificação concreta da atividade, se exige registro empresarial, o cadastro e documento fiscal aplicáveis, ISS, obrigações sobre os recebimentos e eventuais retenções. A existência da nota avulsa para hipóteses específicas não valida seu uso recorrente. [Código Civil](https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm) · [LC 116](https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp116.htm) · [SEFAZ Salvador](https://www2.sefaz.salvador.ba.gov.br/index.php/perguntas-frequentes/plantao-fiscal)
+
+Para as contratações alcançadas pelas regras de comércio eletrônico de consumo, o art. 2º do Decreto 7.962/2013 exige identificação do fornecedor, inscrição no CPF ou CNPJ quando houver, endereços físico e eletrônico e informações da oferta. A aplicabilidade do CDC depende da relação concreta com a barbearia. Quando aplicável, assegurar também confirmação da contratação, acesso aos termos, atendimento para cancelamento e exercício do arrependimento. Antes de aceitar clientes, definir identificação e endereço publicáveis sob o regime aplicável, condições contratuais, fluxo fiscal e de recebimento, e executar os procedimentos proporcionais de privacidade, segurança e suporte. Os mesmos pontos de LGPD relacionados à coleta, transparência, direitos e segurança são relevantes durante um piloto gratuito com dados reais. A LGPD admite pessoa natural como agente de tratamento. A falta de pessoa jurídica não afasta essas obrigações. [Decreto do comércio eletrônico](https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2013/decreto/d7962.htm) · [CDC](https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm) · [LGPD](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm)
+
+Revisão profissional é recomendável para resolver o enquadramento e as obrigações efetivas. As fontes acima não apontam contratação de advogado ou contador como requisito geral e isolado para homologação privada. Deveres de escrituração e responsabilidade técnica dependem da forma de operação escolhida. A homologação privada com dados sintéticos prossegue enquanto essas definições são concluídas.
 
 ## Tratamento de dados e fornecedores
 

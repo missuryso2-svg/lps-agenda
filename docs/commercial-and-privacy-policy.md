@@ -25,6 +25,14 @@ O proprietário aprovou as diretrizes abaixo em 4 de dezembro de 2026. A redaç�
 
 [Minuta de Termos](../src/app/termos/page.tsx) · [Código de Defesa do Consumidor](https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm)
 
+## Operação manual provisória
+
+O plano inicial usa Pix com conferência manual, ativação e renovação pela administração financeira, atendimento por WhatsApp e e-mail, cancelamento e reembolso manuais e backup cifrado no disco C:. As regras das barbearias legadas seguem os contratos existentes.
+
+O responsável informou que pretende operar inicialmente sem emitir notas fiscais. A intenção fica registrada como pendência de regularização. A aplicação não oferece emissão fiscal, integração com a SEFAZ ou integração contábil. A obrigação de emitir documento fiscal e o enquadramento tributário continuam sem confirmação e precisam ser resolvidos antes de aceitar cobranças reais.
+
+Enquanto isso, um piloto gratuito de três a cinco barbearias pode ser considerado com autorização específica, sem pagamento, com convites individuais e cadastro geral fechado. Antes de receber dados reais, precisam estar disponíveis a identificação do responsável pelo tratamento conforme aplicável, a informação de privacidade, os canais de atendimento e o procedimento para incidentes e direitos dos titulares.
+
 ## Condições para contratação e recebimento
 
 A oferta recorrente de acesso a um SaaS tem elementos de atividade econômica organizada. Os arts. 966 e 967 do Código Civil vinculam esse enquadramento à atividade efetiva e exigem registro antes do início quando caracterizada atividade empresária. A condição de pessoa física ou o uso de Pix manual não resolve o enquadramento. Salvador prevê inscrição de pessoa física no Cadastro Geral de Atividades como autônomo e documenta a emissão de NFS-e e nota avulsa em hipóteses distintas. Essa via pode ser aplicável à prestação pessoal de serviços que se enquadre na hipótese municipal. Os documentos consultados não confirmam a autorização para usar esse caminho no licenciamento recorrente do LPS Agenda. O item 1.05 da lista da LC 116 inclui licenciamento ou cessão de direito de uso de software. Antes de contratar ou cobrar, confirmar a classificação concreta da atividade, se exige registro empresarial, o cadastro e documento fiscal aplicáveis, ISS, obrigações sobre os recebimentos e eventuais retenções. A existência da nota avulsa para hipóteses específicas não valida seu uso recorrente. [Código Civil](https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm) · [LC 116](https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp116.htm) · [SEFAZ Salvador](https://www2.sefaz.salvador.ba.gov.br/index.php/perguntas-frequentes/plantao-fiscal)

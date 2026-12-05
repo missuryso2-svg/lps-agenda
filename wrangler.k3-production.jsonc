@@ -27,6 +27,7 @@
     "LPS_PUBLIC_INDEXING_ENABLED": "false",
     "MANUAL_TRIAL_ONBOARDING_ENABLED": "false",
     "ADSENSE_ENABLED": "false",
+    "ADSENSE_PUBLISHER_ID": "ca-pub-9277842285406682",
     "LPS_WORKERS_CSP_FINALIZE": "true",
     "LPS_IMAGE_PROCESSOR": "cloudflare"
   }

@@ -2,10 +2,12 @@
 // ADSENSE_CMP_READY can be enabled. This file never loads a CMP or ad script
 // automatically.
 (() => {
+  const nonce = document.currentScript?.nonce;
   const panel = document.getElementById("preferences");
   const area = document.getElementById("advertising");
   if (
     navigator.globalPrivacyControl === true ||
+    !nonce ||
     !panel ||
     !area ||
     self !== top ||
@@ -47,6 +49,7 @@
 
     requested = true;
     const script = document.createElement("script");
+    script.nonce = nonce;
     script.async = true;
     script.crossOrigin = "anonymous";
     script.referrerPolicy = "no-referrer";

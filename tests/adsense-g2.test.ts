@@ -34,6 +34,7 @@ const root = process.cwd();
 const origin = "https://agenda.example.org";
 const publisherForTest = `ca-pub-${"1".repeat(16)}`;
 const slotForTest = "1234567890";
+const nonceForTest = "dGVzdC1ub25jZQ==";
 const envNames = [
   "NODE_ENV",
   "NEXT_PUBLIC_APP_URL",
@@ -117,9 +118,11 @@ function reviewedEnv(data = guideData()): Record<string, string | undefined> {
 function makeRequest(
   url = `${origin}/agendar/barbearia-exemplo/sobre`,
   cookies: Array<{ name: string; value: string }> = [],
+  nonce = nonceForTest,
 ): NextRequest {
   return {
     nextUrl: new URL(url),
+    headers: new Headers({ "x-nonce": nonce }),
     cookies: { getAll: () => cookies },
   } as unknown as NextRequest;
 }
@@ -143,6 +146,7 @@ class FakeElement {
   textContent = "";
   className = "";
   src = "";
+  nonce = "";
   async = false;
   crossOrigin = "";
   referrerPolicy = "";
@@ -230,6 +234,7 @@ function runPreferenceScript(options: {
 
   const context = {
     document: {
+      currentScript: { nonce: nonceForTest },
       referrer: "",
       documentElement: { clientWidth: options.width ?? 1024 },
       getElementById: (id: string) => elements.get(id) ?? null,
@@ -419,12 +424,23 @@ describe("rota informativa pública", () => {
     });
     const html = await response.text();
 
-    expect(html).toContain("booking-ad-preferences.js");
+    expect(html).toContain(`<script nonce="${nonceForTest}" defer src="/booking-ad-preferences.js"></script>`);
     expect(html).toContain('id="advertising"');
     expect(html).not.toContain("pagead2.googlesyndication.com");
     expect(html).not.toContain("PRIVATE_CUSTOMER_SENTINEL");
     expect(html).not.toContain("private@example.test");
     expect(html).not.toContain("11987654321");
+  });
+
+  it("mantém a ficha acessível sem publicidade quando o nonce do proxy está ausente", async () => {
+    const data = guideData();
+    Object.assign(process.env, reviewedEnv(data), { NEXT_PUBLIC_APP_URL: origin });
+    const response = await getGuide(makeRequest(undefined, [], ""), {
+      params: Promise.resolve({ slug: data.barbershop.slug }),
+    });
+
+    expect(response.status).toBe(200);
+    expect(await response.text()).not.toContain("booking-ad-preferences.js");
   });
 
   it("suprime os controles publicitários para uma sessão autenticada", async () => {
@@ -487,6 +503,7 @@ describe("adapter de consentimento no navegador", () => {
     expect(app.scripts[0]?.src).toContain(
       "https://pagead2.googlesyndication.com/",
     );
+    expect(app.scripts[0]?.nonce).toBe(nonceForTest);
     expect(app.scripts[0]?.referrerPolicy).toBe("no-referrer");
     app.scripts[0]?.onload?.();
     expect(app.area.hidden).toBe(false);

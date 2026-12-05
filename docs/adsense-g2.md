@@ -1,6 +1,6 @@
 # G2 · Preparação técnica para Google AdSense
 
-**Estado:** preparação inativa. Nenhum anúncio real é carregado nesta versão. A aprovação do domínio, a conta/publisher da LPS Solutions e a CMP não foram comprovados ou configurados.
+**Estado:** conta individual confirmada e domínio cadastrado no AdSense. Nenhum anúncio real é carregado. A análise do site, a integração da CMP e a validação da veiculação continuam pendentes.
 
 ## Arquitetura
 
@@ -23,7 +23,7 @@ Os valores do `.env.example` são deliberadamente vazios/desligados:
 | Variável | Requisito para futura ativação |
 | --- | --- |
 | `ADSENSE_ENABLED` | `false` agora; `true` somente após todos os itens deste documento. |
-| `ADSENSE_PUBLISHER_ID` | ID oficial da conta AdSense da LPS Solutions (`ca-pub-` seguido dos 16 dígitos fornecidos pelo Google). Não usar ID de exemplo ou de terceiro. |
+| `ADSENSE_PUBLISHER_ID` | ID oficial `ca-pub-9277842285406682`, confirmado no painel e configurado no manifesto de produção, com os anúncios desligados. |
 | `ADSENSE_BOOKING_SLOT` | Slot numérico criado na mesma conta LPS Solutions. |
 | `ADSENSE_DOMAIN_APPROVED` | `true` somente depois que o site/domínio estiver aprovado na conta AdSense. |
 | `ADSENSE_APPROVED_ORIGIN` | Origem HTTPS exata aprovada, sem caminho, porta ou credenciais; deve coincidir com `NEXT_PUBLIC_APP_URL`. |
@@ -87,3 +87,13 @@ O Search Console confirmou a propriedade do domínio `lpsagenda.com.br`. A sess�
 A inscrição individual foi iniciada na conta Google existente. O formulário está preenchido com `https://lpsagenda.com.br` e país de pagamento Brasil, aguardando aceite expresso dos Termos do AdSense. O cadastro ainda não foi enviado. Publisher ID, verificação no AdSense, `ads.txt` e revisão permanecem dependentes da conclusão da inscrição. O site ainda precisa estar acessível ao Google antes de solicitar análise. [Criação de conta](https://support.google.com/adsense/answer/7402253?hl=pt-BR)
 
 O titular confirmou o aceite dos Termos do AdSense e autorizou o envio. A tentativa com a conta existente, Brasil e `https://lpsagenda.com.br` foi recusada pelo Google, que informou não conseguir confirmar a verificação humana e orientou que a pessoa tente com seu dispositivo ou rede habitual ou volte mais tarde. O Publisher ID, a associação do domínio ao AdSense, o `ads.txt` oficial e o envio para análise ainda dependem da criação da conta. Anúncios continuam desativados.
+
+## Conta existente, arquivo público e rascunho de consentimento
+
+- O painel da conta individual mostrou os dados de pagamento já recebidos. O domínio `lpsagenda.com.br` já constava com status **Precisa de revisão**. Os anúncios automáticos apareceram desativados. O ID oficial é `pub-9277842285406682`. O snippet oficial identifica a conta como `ca-pub-9277842285406682`.
+- O [arquivo ads.txt](https://lpsagenda.com.br/ads.txt) contém a linha copiada do Google. Uma regra Cloudflare redireciona somente GET e HEAD do caminho exato no domínio principal para o Worker estático. O destino retorna HTTPS 200 `text/plain` em um salto e sem encaminhar a query. Sondas na raiz, cadastro, administração, API e nos descendentes de `/ads.txt` continuaram passando pelo Access. Para reverter, desative a regra **LPS Agenda - ads.txt publico**. O arquivo permanece versionado para implantação com o aplicativo quando ele for aberto. [Redirecionamentos aceitos pelo Google](https://support.google.com/adsense/answer/9785052/ads-txt-faqs)
+- O método de verificação preparado é **Snippet do ads.txt**, sem inserir a tag de anúncios no layout. A propriedade do Search Console é separada e permanece verificada. A verificação pelo AdSense, a leitura do status do arquivo pelo Google e o pedido de revisão devem ocorrer após liberar o site para rastreamento e conferir elegibilidade. Sondas com agente de teste validaram o arquivo público, mas não representam confirmação pelo Google.
+- A CMP gratuita do Google tem um rascunho em **Regulamentações europeias**, vinculado ao domínio, nome LPS Agenda e à URL oficial de privacidade. A opção de recusa foi selecionada para todas as regiões abrangidas e a otimização automática da mensagem foi desativada. O painel oferece português de Portugal para esse rascunho. Ele não foi publicado e não implementa uma experiência brasileira. Para tráfego brasileiro, manter a veiculação desligada até validar avisos, escolha e retirada aplicáveis à LGPD. O rascunho não substitui a integração real da CMP e a comprovação funcional com consentimento. [CMP Google](https://support.google.com/adsense/answer/16918505) · [Google e LGPD](https://support.google.com/adsense/answer/9928203)
+- O adaptador local e a tag AdSense criada após a escolha usam o nonce enviado pelo Proxy. A ausência do nonce mantém a ficha acessível sem o bloco publicitário. As diretivas da CSP permaneceram estritas. A compatibilidade dos iframes e das conexões da CMP e do Ads precisa ser validada somente na rota editorial com o produto real. O manifesto mantém `ADSENSE_ENABLED=false`; os gates de revisão, CMP e elegibilidade ainda impedem qualquer requisição publicitária. [CSP e AdSense](https://support.google.com/adsense/answer/16283098)
+- A ficha `/agendar/[slug]/sobre` é a única candidata avaliada. O formulário de horários, a confirmação e as áreas administrativas e privadas ficam fora do inventário. Preservar a separação da reserva e testar posição responsiva distante de qualquer CTA. Cada ficha precisa ter conteúdo próprio e útil. Catálogo, horário e descrição repetidos não bastam para presumir elegibilidade. [Políticas de inventário](https://support.google.com/adsense/answer/10502938) · [Posicionamento](https://support.google.com/adsense/answer/1346295)
+- Passaram 30 testes direcionados de AdSense e segurança, typecheck, lint dos arquivos alterados e verificação do diff. O Worker estático foi publicado. A configuração de código da aplicação permanece no commit de integração, com a versão do aplicativo hospedado preservada.

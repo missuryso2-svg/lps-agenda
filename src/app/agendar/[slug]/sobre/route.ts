@@ -68,7 +68,8 @@ export async function GET(
   const hasSession = request.cookies
     .getAll()
     .some((cookie) => /^sb-.*-auth-token(?:\.\d+)?$/.test(cookie.name));
-  const placement = hasSession
+  const nonce = request.headers.get("x-nonce") ?? "";
+  const placement = hasSession || !/^[A-Za-z0-9+/]+={0,2}$/.test(nonce)
     ? null
     : adPlacement(result.data, process.env, process.env.NEXT_PUBLIC_APP_URL);
   const { barbershop, services, businessHours } = result.data;
@@ -89,7 +90,7 @@ export async function GET(
       </section>`
     : "";
   const adArea = placement
-    ? '<aside id="advertising" aria-label="Publicidade" hidden></aside><script defer src="/booking-ad-preferences.js"></script>'
+    ? `<aside id="advertising" aria-label="Publicidade" hidden></aside><script nonce="${nonce}" defer src="/booking-ad-preferences.js"></script>`
     : "";
   const serviceList = services
     .map(

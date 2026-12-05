@@ -43,15 +43,15 @@ const sections: LegalSection[] = [
     id: "cancelamento",
     title: "5. Cancelamento, reembolso e reativação",
     paragraphs: [
-      "O cancelamento pode ser solicitado pelo atendimento sem multa de fidelidade. Em regra, o acesso contratado permanece até o vencimento do período pago. A reativação pode ocorrer mediante nova contratação.",
-      "A proposta prevê restituição integral no exercício do direito de arrependimento, quando aplicável, e restituição de cobranças indevidas ou duplicadas, observados os direitos legais. Outros pedidos serão avaliados conforme as condições contratadas e a legislação aplicável."
+      "Solicite o cancelamento pelos canais oficiais de atendimento, sem multa de fidelidade. Em regra, o acesso permanece até o fim do período pago, e as novas cobranças cessam após o cancelamento. A reativação depende de nova contratação.",
+      "Cabe restituição integral no exercício do direito de arrependimento, quando aplicável, e restituição de cobranças indevidas ou pagamentos duplicados. O período gratuito preserva os direitos legais. Os demais pedidos serão avaliados conforme as condições contratadas e a legislação aplicável."
     ]
   },
   {
     id: "encerramento",
     title: "6. Expiração e encerramento definitivo",
     paragraphs: [
-      "A expiração da cobertura bloqueia novas reservas online. Agendamentos existentes e histórico permanecem acessíveis conforme permissões e prazos de retenção. O encerramento definitivo da conta segue um procedimento separado.",
+      "A expiração da cobertura bloqueia novas reservas online. Agendamentos existentes e histórico permanecem acessíveis conforme permissões e prazos de retenção. O encerramento definitivo e a exclusão de conta seguem procedimentos próprios.",
       "Antes do encerramento definitivo, o responsável pode apresentar ao suporte um pedido de acesso ou exportação. A solicitação é avaliada conforme o escopo, a identidade do solicitante e os direitos de terceiros."
     ]
   },
@@ -59,7 +59,7 @@ const sections: LegalSection[] = [
     id: "suporte",
     title: "7. Suporte e alterações",
     paragraphs: [
-      "Use os canais oficiais abaixo para suporte, propostas comerciais ou pedidos de cancelamento. Horários e prazos operacionais aguardam confirmação final. Alterações relevantes nas condições deverão ser comunicadas como previsto no contrato e na legislação."
+      "Use os canais oficiais abaixo para suporte, atendimento comercial, cancelamentos e pedidos de reembolso. Horários e prazos de atendimento aguardam confirmação. Alterações relevantes nas condições serão comunicadas conforme o contrato e a legislação."
     ]
   },
   {
@@ -77,7 +77,7 @@ export default function TermsPage() {
       eyebrow="Legal"
       title="Termos de uso"
       intro="Condições propostas para o uso do LPS Agenda, plataforma de agenda e gestão para barbearias."
-      updatedAt="29 de novembro de 2026"
+      updatedAt="4 de dezembro de 2026"
       sections={sections}
     />
   );

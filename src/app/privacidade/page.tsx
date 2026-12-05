@@ -37,7 +37,7 @@ const sections: LegalSection[] = [
     id: "seguranca",
     title: "4. Segurança e incidentes",
     paragraphs: [
-      "A plataforma aplica controles de acesso por perfil, isolamento de dados entre barbearias e autenticação multifator em operações financeiras protegidas. Em incidente, a equipe deve conter o problema, preservar evidências, avaliar o impacto e cumprir os deveres de informação aplicáveis, em coordenação com a barbearia quando ela atuar como controladora."
+      "A plataforma aplica controles de acesso por perfil, isolamento de dados entre barbearias e autenticação multifator em operações financeiras protegidas. Os backups operacionais são cifrados e têm a integridade verificada. Em incidente, a equipe deve conter o problema, preservar evidências, avaliar o impacto e cumprir os deveres de informação aplicáveis, em coordenação com a barbearia quando ela atuar como controladora."
     ]
   },
   {
@@ -62,7 +62,7 @@ const sections: LegalSection[] = [
     id: "contato",
     title: "7. Revisão e contato",
     paragraphs: [
-      "Este rascunho inclui o canal de privacidade e solicitações de titulares. A versão comercial depende de revisão e aprovação da governança, da política de retenção e das informações da operação."
+      "Recebemos solicitações de privacidade e de titulares de dados pelos canais oficiais de atendimento. E-mails transacionais usam um endereço exclusivo de envio. A versão comercial depende da revisão dos prazos de retenção, dos procedimentos para atender os titulares e da identificação jurídica da operação."
     ]
   }
 ];
@@ -73,7 +73,7 @@ export default function PrivacyPage() {
       eyebrow="Legal"
       title="Política de privacidade"
       intro="Como o LPS Agenda e as barbearias usam dados para manter contas, agendamentos e a segurança da operação."
-      updatedAt="29 de novembro de 2026"
+      updatedAt="4 de dezembro de 2026"
       sections={sections}
       privacyContact
     />

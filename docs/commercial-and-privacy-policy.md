@@ -1,23 +1,25 @@
 # Política comercial e de privacidade · rascunho
 
-29 de novembro de 2026 · Brasil · K3-B.1
+4 de dezembro de 2026 · Brasil
 
 ## Identificação e canais
 
 - Nome comercial **LPS Agenda**, site **lpsagenda.com.br** e idioma português do Brasil.
 - O responsável e a rua informados constam da folha de identificação privada do operador. O endereço ainda está incompleto. CNPJ, enquadramento jurídico e identificação contratual definitiva estão em definição. Validar os campos e obter autorização expressa para divulgação do endereço antes da publicação.
-- A [configuração de atendimento](../src/lib/support.ts) contém o WhatsApp comercial e a caixa autorizada para suporte e privacidade. A [página de contato](../src/app/contato/page.tsx), o rodapé, a landing, o menu de conta, as configurações e os documentos usam a mesma referência. Mensagens por WhatsApp têm texto público sugerido e dependem da ação do usuário. Nenhuma mensagem foi enviada no teste de links.
+- O proprietário confirmou o WhatsApp comercial, a caixa monitorada e a página de contato para suporte, atendimento comercial, cancelamento, reembolso e direitos dos titulares. O site usa a configuração central de atendimento. [Configuração de atendimento](../src/lib/support.ts) · [Página de contato](../src/app/contato/page.tsx)
 - O horário proposto é de segunda a sexta das 8h às 18h e sábado das 8h às 12h, no horário de Brasília. Domingos e feriados ficam fora do atendimento regular. Primeira resposta em até um dia útil. Confirmar equipe e horário antes de oferecer esse prazo.
 - O remetente transacional é LPS Agenda, `contato@mail.lpsagenda.com.br`. Os templates indicam a caixa oficial e o WhatsApp, e avisam que o remetente não recebe respostas. O recebimento no Resend permanece desativado. A estratégia preferencial é SMTP direto após homologação hospedada.
 
-## Condições comerciais propostas
+## Condições aprovadas para orientar o piloto
+
+O proprietário aprovou as diretrizes abaixo em 4 de dezembro de 2026. A redação contratual e a abertura comercial dependem da revisão jurídica e contábil e da aprovação final do piloto.
 
 | Tema | Condição |
 | --- | --- |
 | Trial Premium | Sete dias grátis para a primeira barbearia elegível, uma única vez, com até dez profissionais ativos. Sem cartão obrigatório, cobrança automática ou conversão automática. |
 | Contratação | Aceitação expressa da oferta com plano, valor, vigência e vencimento. Pagamento por Pix com conferência manual. As assinaturas legadas seguem seus próprios contratos. |
-| Cancelamento e reativação | Cancelamento sem multa de fidelidade. Em regra, preservar acesso até o vencimento pago. A reativação depende de nova contratação. |
-| Reembolso | Integral para direito de arrependimento quando aplicável e restituição de cobranças indevidas ou duplicadas. Outros pedidos seguem o contrato e os direitos legais aplicáveis. |
+| Cancelamento e reativação | Solicitação pelos canais oficiais, sem multa de fidelidade. Em regra, preservar acesso até o vencimento pago, com interrupção de novas cobranças após o cancelamento. A reativação depende de nova contratação. |
+| Reembolso | Integral para direito de arrependimento quando aplicável e restituição de cobranças indevidas ou pagamentos duplicados. O período gratuito preserva o direito legal de arrependimento. Outros pedidos seguem o contrato e os direitos legais aplicáveis. |
 | Expiração | Bloqueia novas reservas online. Preserva as reservas existentes e o acesso ao histórico conforme permissões e retenção. Encerramento definitivo e exclusão de conta têm fluxo distinto. |
 | Exportação | O canal de suporte recebe solicitações de acesso ou exportação, sujeitas a verificação de identidade e escopo. O fluxo de exportação, o canal seguro de entrega, os prazos e o responsável ainda precisam ser definidos. |
 
@@ -56,6 +58,6 @@ Inventariar países e regiões efetivas de processamento, acesso por suporte, su
 | Backups cifrados | Até 90 dias, sujeito à política definitiva. Bloquear uso fora de recuperação, reaplicar exclusões válidas após restauração e harmonizar com a proposta anterior de retenção do backup. |
 | Dados sintéticos | Excluir após homologação pelo procedimento autorizado. |
 
-As propostas exigem aprovação. Obrigações de conservação e direitos dos titulares entram na decisão por dado. A política de execução, as exceções, os responsáveis e a trilha devem ser aprovados antes de automatizar expiração ou exclusão.
+O proprietário aprovou preliminarmente os prazos em 4 de dezembro de 2026. A definição final depende das obrigações de conservação e dos direitos dos titulares por categoria. A política de execução, as exceções, os responsáveis e a trilha aguardam revisão jurídica e operacional. Os backups permanecem manuais, cifrados com AES-256-GCM e chave operacional protegida por DPAPI. A recuperação independente do computador segue sem comprovação.
 
 [Marco Civil da Internet](https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2014/lei/l12965.htm) · [Runbook de backup](backup-and-restore.md)

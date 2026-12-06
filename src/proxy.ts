@@ -1,4 +1,4 @@
-import type { NextRequest } from "next/server";
+import { NextResponse, type NextRequest } from "next/server";
 
 import { updateSession } from "@/lib/supabase/proxy";
 import { contentSecurityPolicy } from "@/lib/security/csp";
@@ -14,7 +14,11 @@ export async function proxy(request: NextRequest) {
   request.headers.set("x-nonce", nonce);
   request.headers.set("Content-Security-Policy", policy);
   request.headers.delete("Content-Security-Policy-Report-Only");
-  const response = await updateSession(request);
+  const institutionalPage = process.env.LPS_INSTITUTIONAL_PUBLIC === "true" &&
+    ["/inicio", "/contato", "/privacidade"].includes(request.nextUrl.pathname);
+  const response = institutionalPage
+    ? NextResponse.next({ request })
+    : await updateSession(request);
   const enforce = process.env.CSP_ENFORCE === "true";
   // Next mirrors response headers back to the renderer. The baseline is set in
   // next.config, so it cannot replace the full nonce-bearing request policy.

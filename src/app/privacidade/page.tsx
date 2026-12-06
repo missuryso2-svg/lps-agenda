@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   title: "Política de privacidade",
   description: "Como o LPS Agenda usa dados pessoais e como exercer seus direitos.",
   robots: { index: false, follow: false },
+  alternates: { canonical: "/privacidade" },
 };
 
 const sections: LegalSection[] = [

@@ -7,5 +7,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const origin = publicMarketingOrigin();
   if (!origin) return [];
 
-  return ["/", "/contato"].map((path) => ({ url: new URL(path, origin).href }));
+  const home = process.env.LPS_INSTITUTIONAL_PUBLIC === "true" ? "/inicio" : "/";
+  return [home, "/contato"].map((path) => ({ url: new URL(path, origin).href }));
 }

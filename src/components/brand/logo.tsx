@@ -10,6 +10,7 @@ export function Logo({ tone = "default" }: { tone?: "default" | "inverse" }) {
     >
       <Image
         src="/brand/lps.webp"
+        unoptimized
         width={160}
         height={88}
         alt=""
@@ -17,6 +18,7 @@ export function Logo({ tone = "default" }: { tone?: "default" | "inverse" }) {
       />
       <Image
         src="/brand/agenda.webp"
+        unoptimized
         width={380}
         height={91}
         alt=""
@@ -33,6 +35,7 @@ export function SolutionsLogo() {
   return (
     <Image
       src="/brand/lps-solutions.webp"
+      unoptimized
       width={400}
       height={76}
       alt="LPS Solutions"

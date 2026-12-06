@@ -37,4 +37,15 @@ describe("indexação comercial", () => {
       { url: "https://lpsagenda.com.br/contato" },
     ]);
   });
+
+  it("expõe somente os canônicos institucionais durante a abertura restrita", () => {
+    vi.stubEnv("NEXT_PUBLIC_APP_URL", "https://lpsagenda.com.br");
+    vi.stubEnv("LPS_PUBLIC_INDEXING_ENABLED", "true");
+    vi.stubEnv("LPS_INSTITUTIONAL_PUBLIC", "true");
+
+    expect(sitemap()).toEqual([
+      { url: "https://lpsagenda.com.br/inicio" },
+      { url: "https://lpsagenda.com.br/contato" },
+    ]);
+  });
 });

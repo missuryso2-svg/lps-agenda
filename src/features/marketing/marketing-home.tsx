@@ -3,15 +3,15 @@ import { SiteHeader } from "@/components/marketing/site-header";
 
 import { LandingPage } from "./landing-page";
 
-export function MarketingHome({ trialAvailable }: { trialAvailable: boolean }) {
+export function MarketingHome({ trialAvailable, institutional = false }: { trialAvailable: boolean; institutional?: boolean }) {
   return (
     <div className="j2-site">
       <a className="j2-skip" href="#conteudo">Ir para o conteúdo</a>
-      <SiteHeader landing />
+      <SiteHeader landing institutional={institutional} />
       <main id="conteudo" tabIndex={-1}>
-        <LandingPage trialAvailable={trialAvailable} />
+        <LandingPage trialAvailable={trialAvailable} institutional={institutional} />
       </main>
-      <SiteFooter />
+      <SiteFooter institutional={institutional} />
     </div>
   );
 }

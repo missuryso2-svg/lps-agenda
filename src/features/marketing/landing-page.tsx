@@ -70,7 +70,7 @@ const faq = [
   ],
 ];
 
-function AgendaPreview() {
+function AgendaPreview({ institutional }: { institutional: boolean }) {
   return (
     <figure className="j2-agenda">
       <figcaption className="j2-agenda-caption">
@@ -95,14 +95,14 @@ function AgendaPreview() {
           );
         })}
       </ol>
-      <Link href={demoPath} className="j2-agenda-link">
-        Abrir a Barbearia Aurora <ArrowUpRight size={16} aria-hidden />
+      <Link href={institutional ? "#como-funciona" : demoPath} className="j2-agenda-link">
+        {institutional ? "Ver como funciona" : "Abrir a Barbearia Aurora"} <ArrowUpRight size={16} aria-hidden />
       </Link>
     </figure>
   );
 }
 
-export function LandingPage({ trialAvailable }: { trialAvailable: boolean }) {
+export function LandingPage({ trialAvailable, institutional = false }: { trialAvailable: boolean; institutional?: boolean }) {
   return (
     <>
       <section className="j2-wrap j2-hero" aria-labelledby="hero-heading">
@@ -129,13 +129,17 @@ export function LandingPage({ trialAvailable }: { trialAvailable: boolean }) {
                 Conhecer os planos <ArrowDownRight size={18} aria-hidden />
               </Link>
             )}
-            <Link href={demoPath} className="j2-text-link">
-              Ver demonstração <ArrowUpRight size={17} aria-hidden />
-            </Link>
+            {institutional ? (
+              <CommercialContact label="Tenho interesse no trial" highlighted={false} />
+            ) : (
+              <Link href={demoPath} className="j2-text-link">
+                Ver demonstração <ArrowUpRight size={17} aria-hidden />
+              </Link>
+            )}
           </div>
           {trialAvailable && <p className="mt-3 text-sm text-muted-foreground">{premiumTrialTerms}</p>}
         </div>
-        <AgendaPreview />
+        <AgendaPreview institutional={institutional} />
       </section>
 
       <section id="recursos" className="j2-benefits" aria-labelledby="recursos-heading">
@@ -187,8 +191,8 @@ export function LandingPage({ trialAvailable }: { trialAvailable: boolean }) {
               ))}
             </ul>
           </div>
-          <Link href={demoPath} className="j2-text-link j2-demo-cta">
-            Explorar a demonstração <ArrowUpRight size={17} aria-hidden />
+          <Link href={institutional ? "/contato" : demoPath} className="j2-text-link j2-demo-cta">
+            {institutional ? "Falar com a equipe" : "Explorar a demonstração"} <ArrowUpRight size={17} aria-hidden />
           </Link>
         </div>
       </section>

@@ -24,7 +24,14 @@ const links = [
   { href: "/barbearia/barbearia-aurora", label: "Demonstração" },
 ];
 
-export function SiteHeader({ landing = false }: { landing?: boolean }) {
+const institutionalLinks = [
+  { href: "/#recursos", label: "Recursos" },
+  { href: "/#como-funciona", label: "Como funciona" },
+  { href: "/contato", label: "Contato" },
+];
+
+export function SiteHeader({ landing = false, institutional = false }: { landing?: boolean; institutional?: boolean }) {
+  const navigation = institutional ? institutionalLinks : links;
   const [pointerOpen, setPointerOpen] = useState(false);
 
   return (
@@ -35,7 +42,7 @@ export function SiteHeader({ landing = false }: { landing?: boolean }) {
         </Link>
 
         <nav className="hidden items-center gap-7 lg:flex" aria-label="Principal">
-          {links.map((link) => (
+          {navigation.map((link) => (
             <Link
               key={link.href}
               href={link.href}
@@ -49,7 +56,7 @@ export function SiteHeader({ landing = false }: { landing?: boolean }) {
         <div className="hidden items-center gap-1.5 lg:flex">
           <ThemeToggle />
           <Button asChild variant="ghost" className="text-[13px]">
-            <Link href="/login">Entrar</Link>
+            <Link href={institutional ? "/contato" : "/login"}>{institutional ? "Falar com a equipe" : "Entrar"}</Link>
           </Button>
           <Button asChild variant="gold" className="gap-1.5">
             <Link href="/#planos">
@@ -90,7 +97,7 @@ export function SiteHeader({ landing = false }: { landing?: boolean }) {
               </SheetHeader>
 
               <nav className="flex flex-col px-2" aria-label="Menu">
-                {links.map((link) => (
+                {navigation.map((link) => (
                   <SheetClose asChild key={link.href}>
                     <Link
                       href={link.href}
@@ -105,7 +112,7 @@ export function SiteHeader({ landing = false }: { landing?: boolean }) {
               <div className="mt-auto flex flex-col gap-2 border-t p-4">
                 <SheetClose asChild>
                   <Button asChild variant="outline" size="xl">
-                    <Link href="/login">Entrar</Link>
+                    <Link href={institutional ? "/contato" : "/login"}>{institutional ? "Falar com a equipe" : "Entrar"}</Link>
                   </Button>
                 </SheetClose>
                 <SheetClose asChild>

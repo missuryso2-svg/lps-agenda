@@ -16,5 +16,5 @@ export function generateMetadata(): Metadata {
 export default function InstitutionalHome() {
   if (process.env.LPS_INSTITUTIONAL_PUBLIC !== "true") notFound();
 
-  return <MarketingHome trialAvailable={false} />;
+  return <MarketingHome trialAvailable={false} institutional />;
 }

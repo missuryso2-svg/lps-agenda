@@ -23,7 +23,7 @@ const legalLinks = [
   { href: "/privacidade", label: "Privacidade" },
 ];
 
-export function SiteFooter() {
+export function SiteFooter({ institutional = false }: { institutional?: boolean } = {}) {
   return (
     <footer className="mt-16 border-t border-white/15 bg-[#141617] text-white">
       <div className="mx-auto w-full max-w-7xl px-5 py-16 sm:px-8">
@@ -36,9 +36,9 @@ export function SiteFooter() {
 
           </div>
 
-          <FooterColumn title="Produto" links={productLinks} />
-          <FooterColumn title="Plataforma" links={companyLinks} />
-          <FooterColumn title="Legal" links={legalLinks} />
+          <FooterColumn title="Produto" links={institutional ? productLinks.slice(0, 2) : productLinks} />
+          <FooterColumn title="Plataforma" links={institutional ? companyLinks.slice(0, 3) : companyLinks} />
+          <FooterColumn title="Legal" links={institutional ? legalLinks.slice(1) : legalLinks} />
         </div>
 
         <div className="mt-14 flex flex-col gap-4 border-t border-white/10 pt-6 md:flex-row md:items-center md:justify-between">
